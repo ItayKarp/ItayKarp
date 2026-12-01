@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500" role="img" aria-label="Zed PR 67294: GPUI now reads each video frame's YCbCr range and matrix instead of assuming full-range BT.601">
+  <defs>
+    <linearGradient id="washed" x1="0" x2="1"><stop offset="0" stop-color="rgb(16,16,16)"/><stop offset="1" stop-color="rgb(235,235,235)"/></linearGradient>
+    <linearGradient id="full" x1="0" x2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>
+    <linearGradient id="accent" x1="0" x2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset=".5" stop-color="#f7c948"/><stop offset="1" stop-color="#7aa2f7"/></linearGradient>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3"/></filter>
+    <path id="e1" d="M742 140 C742 152 637 150 637 162"/>
+    <path id="e2" d="M742 140 C742 152 857 150 857 162"/>
+    <path id="e3" d="M637 214 C637 226 742 224 742 236"/>
+    <path id="e4" d="M857 214 C857 226 742 224 742 236"/>
+    <path id="e5" d="M742 268 V290"/>
+  </defs>
+  <style>
+    text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, Menlo, monospace; }
+    .h { fill: #e6edf3; font-weight: 600; font-size: 15px; }
+    .b { fill: #c9d1d9; font-size: 13px; }
+    .s { fill: #7d8590; font-size: 12px; }
+    .panel { fill: #111722; stroke: #2a3140; }
+    .node { fill: #161b22; stroke: #2a3140; }
+    .wire { fill: none; stroke: #2a3140; stroke-width: 2; }
+    .flow { fill: none; stroke: #7aa2f7; stroke-width: 2; stroke-dasharray: 3 7; animation: flow .8s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -10; } }
+    .grow { transform-box: fill-box; transform-origin: left center; animation: grow 1.4s cubic-bezier(.2,.8,.2,1) .4s both; }
+    @keyframes grow { from { transform: scaleX(0); } }
+    .stretch { transform-box: fill-box; transform-origin: center; animation: stretch 4s ease-in-out infinite; }
+    @keyframes stretch { 0%, 20% { transform: scaleX(.859); } 45%, 80% { transform: scaleX(1); } 100% { transform: scaleX(.859); } }
+    .tag { animation: tag 4s ease-in-out infinite; }
+    @keyframes tag { 0%, 20% { opacity: 0; } 45%, 80% { opacity: 1; } 100% { opacity: 0; } }
+    .pop { animation: pop .6s ease-out both; }
+    @keyframes pop { from { opacity: 0; transform: translateY(6px); } }
+  </style>
+
+  <rect x=".5" y=".5" width="999" height="499" rx="16" fill="#0d1117" stroke="#2a3140"/>
+  <text x="30" y="40"><tspan class="h" style="font-size:18px">zed#67294</tspan><tspan class="s" style="font-size:14px">  ·  gpui: honor the YCbCr matrix and range of video surfaces</tspan></text>
+  <text x="970" y="40" text-anchor="end" class="s mono">macOS · Metal · +255 −15 · 4 files</text>
+  <text x="30" y="64" class="s">GPUI's surface() drew every CVPixelBuffer as full-range BT.601. Most real video is video-range, and HD/4K uses BT.709.</text>
+
+  <!-- left: range problem -->
+  <rect class="panel" x="30" y="86" width="455" height="250" rx="12"/>
+  <text x="50" y="114" class="h">The bug: video range read as full range</text>
+
+  <text x="50" y="146" class="s">before · black is 16 and white is 235, so the picture is washed out</text>
+  <rect x="50" y="156" width="415" height="26" rx="5" fill="url(#washed)"/>
+  <text x="50" y="198" class="s mono">16 → dark grey</text>
+  <text x="465" y="198" text-anchor="end" class="s mono">235 → dim white</text>
+
+  <text x="50" y="230" class="s">after · range read from the pixel format ('420f' / '420v')</text>
+  <g>
+    <rect class="stretch" x="50" y="240" width="415" height="26" rx="5" fill="url(#full)"/>
+  </g>
+  <text x="50" y="282" class="s mono">0 → black</text>
+  <text x="465" y="282" text-anchor="end" class="s mono">255 → white</text>
+  <text x="257" y="282" text-anchor="middle" class="tag mono" style="font-size:12px" fill="#9ece6a">16–235 stretched to 0–255</text>
+  <text x="50" y="318" class="b">Wrong matrix too: BT.709 read as BT.601 shifts saturated colors.</text>
+
+  <!-- right: fix pipeline -->
+  <rect class="panel" x="515" y="86" width="455" height="250" rx="12"/>
+  <text x="535" y="114" class="h">The fix</text>
+
+  <use href="#e1" class="wire"/><use href="#e1" class="flow"/>
+  <use href="#e2" class="wire"/><use href="#e2" class="flow"/>
+  <use href="#e3" class="wire"/><use href="#e3" class="flow"/>
+  <use href="#e4" class="wire"/><use href="#e4" class="flow"/>
+  <use href="#e5" class="wire"/><use href="#e5" class="flow"/>
+
+  <rect class="node" x="652" y="104" width="180" height="36" rx="8"/>
+  <text x="742" y="127" text-anchor="middle" class="b mono">CVPixelBuffer</text>
+
+  <rect class="node" x="535" y="162" width="205" height="52" rx="8"/>
+  <text x="637" y="184" text-anchor="middle" class="b">pixel format → range</text>
+  <text x="637" y="203" text-anchor="middle" class="s mono">'420f' full · '420v' video</text>
+
+  <rect class="node" x="755" y="162" width="205" height="52" rx="8"/>
+  <text x="857" y="184" text-anchor="middle" class="b">matrix attachment</text>
+  <text x="857" y="203" text-anchor="middle" class="s mono">BT.601 · BT.709 · BT.2020</text>
+
+  <rect class="node" x="632" y="236" width="220" height="32" rx="8" style="stroke:#f7c948"/>
+  <text x="742" y="257" text-anchor="middle" class="b mono">4×4 YCbCr → RGB matrix</text>
+
+  <rect class="node" x="612" y="290" width="260" height="36" rx="8"/>
+  <text x="742" y="313" text-anchor="middle" class="s mono">Metal shader · ColorTransform slot</text>
+
+  <g fill="#ff7a45">
+    <circle r="3.5"><animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.25;1" calcMode="linear"><mpath href="#e1"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.25;1" calcMode="linear"><mpath href="#e2"/></animateMotion></circle>
+  </g>
+  <g fill="#f7c948">
+    <circle r="3.5"><animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.35;.6;1" calcMode="linear"><mpath href="#e3"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.35;.6;1" calcMode="linear"><mpath href="#e4"/></animateMotion></circle>
+  </g>
+  <g fill="#9ece6a">
+    <circle r="3.5"><animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.7;.85;1" calcMode="linear"><mpath href="#e5"/></animateMotion></circle>
+  </g>
+
+  <!-- bottom: measured results -->
+  <rect class="panel" x="30" y="356" width="940" height="124" rx="12"/>
+  <text x="50" y="384" class="h">Measured: SMPTE HD bars, H.264, BT.709 video range</text>
+  <text x="950" y="384" text-anchor="end" class="s">references from the standard BT.709 formulas</text>
+
+  <g class="pop" style="animation-delay:.2s">
+    <text x="50" y="414" class="s">black</text>
+    <rect x="50" y="422" width="44" height="40" rx="6" fill="rgb(17,17,17)" stroke="#2a3140"/>
+    <text x="104" y="447" class="s">→</text>
+    <rect x="122" y="422" width="44" height="40" rx="6" fill="#000" stroke="#2a3140"/>
+    <text x="176" y="440" class="b mono">16–18 → 0</text>
+  </g>
+
+  <g class="pop" style="animation-delay:.5s">
+    <text x="320" y="414" class="s">75% green</text>
+    <rect x="320" y="422" width="44" height="40" rx="6" fill="rgb(40,241,23)"/>
+    <text x="374" y="447" class="s">→</text>
+    <rect x="392" y="422" width="44" height="40" rx="6" fill="rgb(14,223,5)"/>
+    <text x="446" y="437" class="b mono">(40, 241, 23)</text>
+    <text x="446" y="456" class="b mono" fill="#9ece6a" style="fill:#9ece6a">(14, 223, 5)</text>
+  </g>
+
+  <g>
+    <text x="620" y="414" class="s">worst patch error vs reference</text>
+    <rect class="grow" x="620" y="424" width="260" height="14" rx="3" fill="#ff7a45"/>
+    <text x="888" y="436" class="b mono">26 levels</text>
+    <rect class="grow" x="620" y="446" width="20" height="14" rx="3" fill="#9ece6a" style="animation-delay:1s"/>
+    <text x="648" y="458" class="b mono" style="fill:#9ece6a">2 levels</text>
+  </g>
+</svg>

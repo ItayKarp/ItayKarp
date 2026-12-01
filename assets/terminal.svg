@@ -1,59 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="400" viewBox="0 0 1000 400" role="img" aria-label="Terminal: whoami, what I'm building now, and a cargo build">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="370" viewBox="0 0 1000 370" role="img" aria-label="Terminal: whoami, what I'm building now, and my agent projects">
   <style>
     text { font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, Menlo, monospace; font-size: 15px; white-space: pre; }
     .dim { fill: #7d8590; } .fg { fill: #e6edf3; } .dir { fill: #7aa2f7; } .pr { fill: #ff7a45; font-weight: 700; }
-    .key { fill: #7aa2f7; } .str { fill: #9ece6a; } .ok { fill: #9ece6a; font-weight: 700; } .hl { fill: #f7c948; }
+    .key { fill: #7aa2f7; } .str { fill: #9ece6a; } .hl { fill: #f7c948; font-weight: 700; }
     .ln { opacity: 0; animation: show .25s ease-out forwards; }
     @keyframes show { from { opacity: 0; transform: translateX(-4px); } to { opacity: 1; transform: none; } }
     .t1 { animation: t1 .6s steps(6) .5s forwards; }
     .t2 { animation: t2 .9s steps(12) 2s forwards; }
-    .t3 { animation: t3 1.2s steps(21) 4.5s forwards; }
+    .t3 { animation: t3 .9s steps(8) 4.5s forwards; }
     @keyframes t1 { to { transform: translateX(54px); } }
     @keyframes t2 { to { transform: translateX(108px); } }
-    @keyframes t3 { to { transform: translateX(189px); } }
+    @keyframes t3 { to { transform: translateX(72px); } }
     .caret { animation: blink 1s steps(1) infinite; }
     @keyframes blink { 50% { opacity: 0; } }
   </style>
 
-  <rect x=".5" y=".5" width="999" height="399" rx="14" fill="#0d1117" stroke="#2a3140"/>
+  <rect x=".5" y=".5" width="999" height="369" rx="14" fill="#0d1117" stroke="#2a3140"/>
   <path d="M14 .5h972a13.5 13.5 0 0 1 13.5 13.5v26H.5V14A13.5 13.5 0 0 1 14 .5z" fill="#161b22"/>
   <line x1="0" y1="40" x2="1000" y2="40" stroke="#2a3140"/>
   <circle cx="24" cy="20" r="6" fill="#ff5f57"/><circle cx="44" cy="20" r="6" fill="#febc2e"/><circle cx="64" cy="20" r="6" fill="#28c840"/>
-  <text x="500" y="25" text-anchor="middle" class="dim" style="font-size:13px">itay@karpov: ~/code</text>
+  <text x="500" y="25" text-anchor="middle" class="dim" style="font-size:13px">itay@karpov: ~</text>
 
-  <!-- $ whoami -->
   <g class="ln" style="animation-delay:.2s">
     <text x="28" y="80"><tspan class="dir">~</tspan> <tspan class="pr">❯</tspan></text>
     <text x="64" y="80" class="fg" textLength="54" lengthAdjust="spacing">whoami</text>
     <rect class="t1" x="62" y="62" width="60" height="24" fill="#0d1117"/>
   </g>
   <g class="ln" style="animation-delay:1.3s">
-    <text x="28" y="106" class="fg">Itay Karpov <tspan class="dim">·</tspan> software engineer <tspan class="dim">·</tspan> Israel</text>
+    <text x="28" y="106" class="fg">Itay Karpov <tspan class="dim">·</tspan> <tspan class="hl">AI engineer</tspan> <tspan class="dim">·</tspan> Israel</text>
   </g>
 
-  <!-- $ cat now.toml -->
   <g class="ln" style="animation-delay:1.7s">
     <text x="28" y="144"><tspan class="dir">~</tspan> <tspan class="pr">❯</tspan></text>
     <text x="64" y="144" class="fg" textLength="108" lengthAdjust="spacing">cat now.toml</text>
     <rect class="t2" x="62" y="126" width="114" height="24" fill="#0d1117"/>
   </g>
-  <g class="ln" style="animation-delay:3.1s"><text x="28" y="170"><tspan class="key">building</tspan><tspan class="dim"> = </tspan><tspan class="str">"VLC-Remake-GPUI · a media player on Zed's GPU UI framework"</tspan></text></g>
-  <g class="ln" style="animation-delay:3.3s"><text x="28" y="196"><tspan class="key">shipping</tspan><tspan class="dim"> = </tspan><tspan class="str">"upstream PRs to zed-industries/zed (gpui, markdown_preview)"</tspan></text></g>
-  <g class="ln" style="animation-delay:3.5s"><text x="28" y="222"><tspan class="key">running </tspan><tspan class="dim"> = </tspan><tspan class="str">"nokitay · a household platform, Rust services + SwiftUI"</tspan></text></g>
-  <g class="ln" style="animation-delay:3.7s"><text x="28" y="248"><tspan class="key">learning</tspan><tspan class="dim"> = </tspan><tspan class="str">"Rust all the way down · HTTP → GPUI → an OS from scratch"</tspan></text></g>
+  <g class="ln" style="animation-delay:3.1s"><text x="28" y="170"><tspan class="key">building</tspan><tspan class="dim"> = </tspan><tspan class="str">"agents that pick their own tools · LangGraph + GraphRAG"</tspan></text></g>
+  <g class="ln" style="animation-delay:3.3s"><text x="28" y="196"><tspan class="key">serving </tspan><tspan class="dim"> = </tspan><tspan class="str">"MCP servers that give agents real, per-user data"</tspan></text></g>
+  <g class="ln" style="animation-delay:3.5s"><text x="28" y="222"><tspan class="key">shipping</tspan><tspan class="dim"> = </tspan><tspan class="str">"perf + rendering fixes upstream to zed-industries/zed"</tspan></text></g>
+  <g class="ln" style="animation-delay:3.7s"><text x="28" y="248"><tspan class="key">learning</tspan><tspan class="dim"> = </tspan><tspan class="str">"Rust, by hand, no AI · HTTP → GPUI → an OS"</tspan></text></g>
 
-  <!-- $ cargo build -->
   <g class="ln" style="animation-delay:4.2s">
     <text x="28" y="286"><tspan class="dir">~</tspan> <tspan class="pr">❯</tspan></text>
-    <text x="64" y="286" class="fg" textLength="189" lengthAdjust="spacing">cargo build --release</text>
-    <rect class="t3" x="62" y="268" width="195" height="24" fill="#0d1117"/>
+    <text x="64" y="286" class="fg" textLength="72" lengthAdjust="spacing">ls ~/ai/</text>
+    <rect class="t3" x="62" y="268" width="78" height="24" fill="#0d1117"/>
   </g>
-  <g class="ln" style="animation-delay:5.9s"><text x="28" y="312"><tspan class="ok">   Compiling</tspan><tspan class="fg"> nokitay-server v0.1.0 (~/code/nokitay/server)</tspan></text></g>
-  <g class="ln" style="animation-delay:7.1s"><text x="28" y="338"><tspan class="ok">    Finished</tspan><tspan class="fg"> `release` profile [optimized] target(s) in </tspan><tspan class="hl">4.20s</tspan></text></g>
+  <g class="ln" style="animation-delay:5.6s"><text x="28" y="312"><tspan class="dir">asi/</tspan>    <tspan class="dir">karpov-agent/</tspan>    <tspan class="dir">reichman-mcp/</tspan>    <tspan class="dir">reichman-mcp-sdk/</tspan></text></g>
 
-  <!-- idle prompt -->
-  <g class="ln" style="animation-delay:7.6s">
-    <text x="28" y="374"><tspan class="dir">~</tspan> <tspan class="pr">❯</tspan></text>
-    <rect class="caret" x="64" y="360" width="9" height="18" fill="#e6edf3"/>
+  <g class="ln" style="animation-delay:6.2s">
+    <text x="28" y="348"><tspan class="dir">~</tspan> <tspan class="pr">❯</tspan></text>
+    <rect class="caret" x="64" y="334" width="9" height="18" fill="#e6edf3"/>
   </g>
 </svg>

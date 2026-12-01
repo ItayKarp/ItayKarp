@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="490" viewBox="0 0 1000 490" role="img" aria-label="Asi, a WhatsApp AI assistant: Twilio webhook, taskiq worker, GraphRAG tool retrieval in Neo4j with LLM reranking, and a self-expanding LangGraph agent checkpointed in MongoDB">
+  <defs>
+    <linearGradient id="accent" x1="0" x2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset=".5" stop-color="#f7c948"/><stop offset="1" stop-color="#7aa2f7"/></linearGradient>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3"/></filter>
+    <marker id="arr" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#7aa2f7"/></marker>
+    <marker id="arrG" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#9ece6a"/></marker>
+    <path id="r1" d="M180 108 H213"/>
+    <path id="r2" d="M385 108 H418"/>
+    <path id="r3" d="M590 108 H623"/>
+    <path id="r4" d="M916 128 V168"/>
+    <path id="rr" d="M550 437 C512 437 515 252 482 252"/>
+    <path id="a-t" d="M350 244 H302"/>
+    <path id="t-a" d="M300 262 H348"/>
+    <path id="t-i" d="M250 274 V308"/>
+    <path id="i-a" d="M300 330 H415 V276"/>
+    <path id="a-f" d="M455 274 V378"/>
+    <path id="reply" d="M350 400 H18 V108 H28"/>
+  </defs>
+  <style>
+    text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, Menlo, monospace; }
+    .h { fill: #e6edf3; font-weight: 600; font-size: 15px; }
+    .b { fill: #c9d1d9; font-size: 13px; }
+    .s { fill: #7d8590; font-size: 12px; }
+    .t { fill: #7d8590; font-size: 10.5px; }
+    .panel { fill: #111722; stroke: #2a3140; }
+    .node { fill: #161b22; stroke: #2a3140; }
+    .wire { fill: none; stroke: #2a3140; stroke-width: 2; }
+    .flow { fill: none; stroke: #7aa2f7; stroke-width: 2; stroke-dasharray: 3 7; animation: flow .8s linear infinite; }
+    .flowG { fill: none; stroke: #9ece6a; stroke-width: 2; stroke-dasharray: 3 7; animation: flow .8s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -10; } }
+    .sim { stroke: #2a3140; stroke-dasharray: 2 4; }
+    .simHot { stroke: #f7c948; stroke-width: 1.5; animation: hot 4s ease-in-out infinite both; }
+    .trg { stroke: #2a3140; stroke-width: 1.5; }
+    .trgHot { stroke: #ff7a45; stroke-width: 2; animation: hot 4s ease-in-out .8s infinite both; }
+    @keyframes hot { 0%, 10% { opacity: 0; } 25%, 70% { opacity: 1; } 90%, 100% { opacity: 0; } }
+    .exHot { fill: #f7c948; animation: hot 4s ease-in-out .4s infinite both; }
+    .toolHot { stroke: #ff7a45; fill: #21170f; animation: hot 4s ease-in-out 1.2s infinite both; }
+  </style>
+
+  <rect x=".5" y=".5" width="999" height="489" rx="16" fill="#0d1117" stroke="#2a3140"/>
+  <text x="30" y="40"><tspan class="h" style="font-size:18px">Asi</tspan><tspan class="s" style="font-size:14px">  ·  a WhatsApp assistant that acts in your Google Workspace and the web</tspan></text>
+  <text x="970" y="40" text-anchor="end" class="s mono">LangGraph · Neo4j · FastAPI · taskiq</text>
+  <text x="30" y="62" class="s">Instead of handing the model every tool, it retrieves the right ones from a knowledge graph, and the agent can add more tools while it runs.</text>
+
+  <!-- row 1 -->
+  <use href="#r1" class="wire"/><use href="#r1" class="flow" marker-end="url(#arr)"/>
+  <use href="#r2" class="wire"/><use href="#r2" class="flow" marker-end="url(#arr)"/>
+  <use href="#r3" class="wire"/><use href="#r3" class="flow" marker-end="url(#arr)"/>
+  <rect class="node" x="30" y="80" width="150" height="56" rx="10"/>
+  <text x="105" y="104" text-anchor="middle" class="h">WhatsApp</text><text x="105" y="123" text-anchor="middle" class="s">user message</text>
+  <rect class="node" x="215" y="80" width="170" height="56" rx="10"/>
+  <text x="300" y="104" text-anchor="middle" class="h">FastAPI webhook</text><text x="300" y="123" text-anchor="middle" class="s">Twilio signature check</text>
+  <rect class="node" x="420" y="80" width="170" height="56" rx="10"/>
+  <text x="505" y="104" text-anchor="middle" class="h">taskiq worker</text><text x="505" y="123" text-anchor="middle" class="s">Redis broker</text>
+  <rect class="node" x="625" y="80" width="345" height="56" rx="10"/>
+  <text x="640" y="99" class="b">preprocess, in parallel</text>
+  <g class="mono">
+    <rect x="640" y="107" width="105" height="21" rx="5" fill="#0d1117" stroke="#2a3140"/><text x="692.5" y="121.5" text-anchor="middle" class="t">Mongo profile</text>
+    <rect x="752" y="107" width="105" height="21" rx="5" fill="#0d1117" stroke="#2a3140"/><text x="804.5" y="121.5" text-anchor="middle" class="t">mem0 memories</text>
+    <rect x="864" y="107" width="96" height="21" rx="5" fill="#0d1117" stroke="#f7c948"/><text x="912" y="121.5" text-anchor="middle" class="t" style="fill:#f7c948">GraphRAG</text>
+  </g>
+  <use href="#r4" class="wire"/><use href="#r4" class="flow" marker-end="url(#arr)"/>
+
+  <!-- GraphRAG panel -->
+  <rect class="panel" x="530" y="170" width="440" height="300" rx="12"/>
+  <text x="550" y="196" class="h">GraphRAG tool retrieval</text>
+  <text x="950" y="196" text-anchor="end" class="t mono">(:Example)-[:TRIGGERS]-&gt;(:Tool)</text>
+
+  <g>
+    <line class="sim" x1="592" y1="300" x2="700" y2="222"/><line class="sim" x1="592" y1="300" x2="700" y2="262"/>
+    <line class="sim" x1="592" y1="300" x2="700" y2="302"/><line class="sim" x1="592" y1="300" x2="700" y2="342"/>
+    <line class="sim" x1="592" y1="300" x2="700" y2="382"/>
+    <line class="simHot" x1="592" y1="300" x2="700" y2="262"/><line class="simHot" x1="592" y1="300" x2="700" y2="302"/>
+    <text x="652" y="268" class="t mono" style="fill:#f7c948">.81</text><text x="652" y="314" class="t mono" style="fill:#f7c948">.74</text>
+  </g>
+  <g>
+    <line class="trg" x1="700" y1="222" x2="828" y2="226"/><line class="trg" x1="700" y1="262" x2="828" y2="226"/>
+    <line class="trg" x1="700" y1="262" x2="828" y2="276"/><line class="trg" x1="700" y1="302" x2="828" y2="276"/>
+    <line class="trg" x1="700" y1="302" x2="828" y2="326"/><line class="trg" x1="700" y1="342" x2="828" y2="326"/>
+    <line class="trg" x1="700" y1="382" x2="828" y2="376"/>
+    <line class="trgHot" x1="700" y1="262" x2="828" y2="226"/><line class="trgHot" x1="700" y1="262" x2="828" y2="276"/>
+    <line class="trgHot" x1="700" y1="302" x2="828" y2="276"/>
+  </g>
+  <circle cx="570" cy="300" r="22" fill="#161b22" stroke="#7aa2f7"/>
+  <text x="570" y="304" text-anchor="middle" class="t mono" style="fill:#c9d1d9">query</text>
+  <text x="570" y="342" text-anchor="middle" class="t">embedded with</text>
+  <text x="570" y="356" text-anchor="middle" class="t mono">3-large</text>
+  <g fill="#161b22" stroke="#2a3140">
+    <circle cx="700" cy="222" r="9"/><circle cx="700" cy="262" r="9"/><circle cx="700" cy="302" r="9"/><circle cx="700" cy="342" r="9"/><circle cx="700" cy="382" r="9"/>
+  </g>
+  <circle class="exHot" cx="700" cy="262" r="6"/><circle class="exHot" cx="700" cy="302" r="6"/>
+  <text x="700" y="408" text-anchor="middle" class="t">example queries</text>
+  <g class="mono">
+    <rect class="node" x="828" y="213" width="122" height="26" rx="6"/><rect class="toolHot" x="828" y="213" width="122" height="26" rx="6"/><text x="889" y="230" text-anchor="middle" class="t" style="fill:#c9d1d9">calendar</text>
+    <rect class="node" x="828" y="263" width="122" height="26" rx="6"/><rect class="toolHot" x="828" y="263" width="122" height="26" rx="6"/><text x="889" y="280" text-anchor="middle" class="t" style="fill:#c9d1d9">gmail</text>
+    <rect class="node" x="828" y="313" width="122" height="26" rx="6"/><text x="889" y="330" text-anchor="middle" class="t" style="fill:#c9d1d9">web search</text>
+    <rect class="node" x="828" y="363" width="122" height="26" rx="6"/><text x="889" y="380" text-anchor="middle" class="t" style="fill:#c9d1d9">voice note</text>
+  </g>
+  <text x="889" y="408" text-anchor="middle" class="t">tools</text>
+  <rect x="550" y="420" width="400" height="34" rx="8" fill="#161b22" stroke="#f7c948"/>
+  <text x="750" y="441" text-anchor="middle" class="b">LLM reranker (structured output) keeps score ≥ 0.7</text>
+
+  <use href="#rr" class="wire"/><use href="#rr" class="flow" marker-end="url(#arr)"/>
+
+  <!-- agent panel -->
+  <rect class="panel" x="30" y="170" width="470" height="300" rx="12"/>
+  <text x="50" y="196" class="h">LangGraph agent</text>
+  <text x="480" y="196" text-anchor="end" class="t mono">StateGraph · GPT</text>
+
+  <use href="#a-t" class="wire"/><use href="#a-t" class="flow" marker-end="url(#arr)"/>
+  <use href="#t-a" class="wire"/><use href="#t-a" class="flow" marker-end="url(#arr)"/>
+  <use href="#t-i" class="wire"/><use href="#t-i" class="flow" marker-end="url(#arr)"/>
+  <use href="#i-a" class="wire"/><use href="#i-a" class="flow" marker-end="url(#arr)"/>
+  <use href="#a-f" class="wire"/><use href="#a-f" class="flowG" marker-end="url(#arrG)"/>
+  <use href="#reply" class="wire"/><use href="#reply" class="flowG" marker-end="url(#arrG)"/>
+
+  <g class="mono">
+    <rect x="50" y="212" width="118" height="24" rx="5" fill="#0d1117" stroke="#2a3140"/><text x="109" y="228" text-anchor="middle" class="t">Google · Composio</text>
+    <rect x="50" y="242" width="118" height="24" rx="5" fill="#0d1117" stroke="#2a3140"/><text x="109" y="258" text-anchor="middle" class="t">Brave Search</text>
+    <rect x="50" y="272" width="118" height="24" rx="5" fill="#0d1117" stroke="#2a3140"/><text x="109" y="288" text-anchor="middle" class="t">ElevenLabs voice</text>
+    <rect x="50" y="302" width="118" height="24" rx="5" fill="#0d1117" stroke="#2a3140"/><text x="109" y="318" text-anchor="middle" class="t">ScreenshotOne</text>
+    <rect x="50" y="332" width="118" height="24" rx="5" fill="#0d1117" stroke="#2a3140"/><text x="109" y="348" text-anchor="middle" class="t">mem0 · URL fetch</text>
+  </g>
+  <g stroke="#2a3140" stroke-width="1"><path d="M200 252 L168 224 M200 252 L168 254 M200 252 L168 284 M200 252 L168 314 M200 252 L168 344" fill="none"/></g>
+
+  <rect class="node" x="350" y="230" width="130" height="44" rx="10" style="stroke:#7aa2f7"/>
+  <text x="415" y="257" text-anchor="middle" class="h">agent</text>
+  <rect class="node" x="200" y="230" width="100" height="44" rx="10"/>
+  <text x="250" y="257" text-anchor="middle" class="b mono">tools</text>
+  <rect class="node" x="200" y="310" width="100" height="40" rx="10" style="stroke:#f7c948"/>
+  <text x="250" y="335" text-anchor="middle" class="b mono">inject_tools</text>
+  <text x="312" y="298" class="t">add_tool expands</text>
+  <text x="312" y="312" class="t">its own toolset</text>
+  <rect class="node" x="350" y="380" width="130" height="40" rx="10" style="stroke:#9ece6a"/>
+  <text x="415" y="405" text-anchor="middle" class="b mono">finalize</text>
+  <text x="210" y="394" class="t" style="fill:#9ece6a">reply on WhatsApp</text>
+
+  <rect x="50" y="436" width="430" height="22" rx="6" fill="#0d1117" stroke="#2a3140"/>
+  <text x="265" y="451" text-anchor="middle" class="t mono">MongoDB checkpoints · a thread per user per day · resumable</text>
+
+  <!-- packets -->
+  <g fill="#ff7a45">
+    <circle r="3.5"><animateMotion dur="3s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.15;1" calcMode="linear"><mpath href="#r1"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="3s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.15;.3;1" calcMode="linear"><mpath href="#r2"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="3s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.3;.45;1" calcMode="linear"><mpath href="#r3"/></animateMotion></circle>
+  </g>
+  <g fill="#f7c948">
+    <circle r="3.5"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#rr"/></animateMotion></circle>
+  </g>
+  <g fill="#7aa2f7">
+    <circle r="3.5"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#a-t"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="1.4s" begin=".7s" repeatCount="indefinite"><mpath href="#t-a"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="2.8s" begin=".3s" repeatCount="indefinite"><mpath href="#i-a"/></animateMotion></circle>
+  </g>
+  <g fill="#9ece6a">
+    <circle r="3.5"><animateMotion dur="3.5s" repeatCount="indefinite"><mpath href="#reply"/></animateMotion></circle>
+  </g>
+</svg>
