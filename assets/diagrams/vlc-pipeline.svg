@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="250" viewBox="0 0 1000 250" role="img" aria-label="VLC-Remake-GPUI video path: libVLC 4 decodes, Direct3D 11 renders, a shared texture hands off, GPUI paints, the window shows it">
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff7a45"/><stop offset=".5" stop-color="#f7c948"/><stop offset="1" stop-color="#7aa2f7"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#f7c948"/>
+    </linearGradient>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+    <path id="rail" d="M105 188 H895"/>
+    <marker id="arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#7aa2f7"/></marker>
+  </defs>
+  <style>
+    text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, Menlo, monospace; }
+    .h { fill: #e6edf3; font-weight: 600; font-size: 15px; }
+    .s { fill: #7d8590; font-size: 12px; }
+    .stage { fill: #111722; stroke: #2a3140; stroke-width: 1.5; animation: lit 5s ease-out infinite both; }
+    @keyframes lit { 0% { stroke: #ff7a45; fill: #1e1610; } 14%, 100% { stroke: #2a3140; fill: #111722; } }
+    .flow { stroke: #7aa2f7; stroke-width: 2; fill: none; stroke-dasharray: 3 7; animation: flow .8s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -10; } }
+  </style>
+
+  <rect x=".5" y=".5" width="999" height="249" rx="16" fill="#0d1117" stroke="#2a3140"/>
+  <text x="30" y="40"><tspan class="h" style="font-size:18px">VLC-Remake-GPUI</tspan><tspan class="s" style="font-size:14px">  ·  how a video frame reaches the screen</tspan></text>
+  <text x="970" y="40" text-anchor="end" class="s mono">rust · gpui · libVLC 4</text>
+
+  <!-- connectors -->
+  <g marker-end="url(#arrow)">
+    <path class="flow" d="M182 110 H223"/>
+    <path class="flow" d="M379.5 110 H420"/>
+    <path class="flow" d="M577 110 H618"/>
+    <path class="flow" d="M774.5 110 H815"/>
+  </g>
+
+  <!-- stages -->
+  <rect class="stage" x="30"    y="70" width="150" height="80" rx="12" style="animation-delay:0s"/>
+  <rect class="stage" x="227.5" y="70" width="150" height="80" rx="12" style="animation-delay:1s"/>
+  <rect class="stage" x="425"   y="70" width="150" height="80" rx="12" style="animation-delay:2s"/>
+  <rect class="stage" x="622.5" y="70" width="150" height="80" rx="12" style="animation-delay:3s"/>
+  <rect class="stage" x="820"   y="70" width="150" height="80" rx="12" style="animation-delay:4s"/>
+  <g text-anchor="middle">
+    <text x="105"   y="104" class="h">libVLC 4</text><text x="105"   y="126" class="s mono">decode</text>
+    <text x="302.5" y="104" class="h">Direct3D 11</text><text x="302.5" y="126" class="s mono">render to texture</text>
+    <text x="500"   y="104" class="h">shared texture</text><text x="500"   y="126" class="s mono">zero-copy handoff</text>
+    <text x="697.5" y="104" class="h">GPUI</text><text x="697.5" y="126" class="s mono">paint_shared_texture</text>
+    <text x="895"   y="104" class="h">window</text><text x="895"   y="126" class="s mono">UI drawn on top</text>
+  </g>
+
+  <!-- frame rail -->
+  <use href="#rail" stroke="#2a3140" stroke-width="2"/>
+  <g fill="#2a3140">
+    <circle cx="105" cy="188" r="4"/><circle cx="302.5" cy="188" r="4"/><circle cx="500" cy="188" r="4"/><circle cx="697.5" cy="188" r="4"/><circle cx="895" cy="188" r="4"/>
+  </g>
+  <g>
+    <rect x="-22" y="-14" width="44" height="28" rx="4" fill="url(#frame)" opacity=".55" filter="url(#glow)"/>
+    <rect x="-16" y="-10" width="32" height="20" rx="3" fill="url(#frame)"/>
+    <path d="M-5 -5 L6 0 L-5 5 z" fill="#0d1117"/>
+    <animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.8;1" calcMode="linear"><mpath href="#rail"/></animateMotion>
+  </g>
+
+  <text x="500" y="230" text-anchor="middle" class="s">macOS takes a different road: CVPixelBuffer → a Metal shader that honors the frame's YCbCr matrix &amp; range (sent upstream to Zed)</text>
+</svg>

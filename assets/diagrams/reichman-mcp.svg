@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360" role="img" aria-label="ReichmanMCP: a typed SDK calls a FastMCP server that decrypts the student's session, then reads the university portal, Moodle and Yedion">
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#7aa2f7"/></marker>
+    <marker id="arrY" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#f7c948"/></marker>
+    <path id="m1" d="M115 150 V188"/>
+    <path id="m2" d="M200 222 H258"/>
+    <path id="key" d="M770 120 H734"/>
+    <path id="s1" d="M730 198 H768"/>
+    <path id="s2" d="M730 246 H768"/>
+    <path id="s3" d="M730 294 H768"/>
+  </defs>
+  <style>
+    text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, Menlo, monospace; }
+    .h { fill: #e6edf3; font-weight: 600; font-size: 15px; }
+    .b { fill: #c9d1d9; font-size: 13px; }
+    .s { fill: #7d8590; font-size: 12px; }
+    .t { fill: #7d8590; font-size: 10.5px; }
+    .node { fill: #161b22; stroke: #2a3140; }
+    .panel { fill: #111722; stroke: #2a3140; }
+    .wire { fill: none; stroke: #2a3140; stroke-width: 2; }
+    .flow { fill: none; stroke: #7aa2f7; stroke-width: 2; stroke-dasharray: 3 7; animation: flow .8s linear infinite; }
+    .flowY { fill: none; stroke: #f7c948; stroke-width: 2; stroke-dasharray: 3 7; animation: flow .8s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -10; } }
+    .unlock { animation: unlock 3s ease-in-out infinite; transform-box: fill-box; transform-origin: left bottom; }
+    @keyframes unlock { 0%, 30% { transform: none; } 45%, 80% { transform: translateY(-3px); } 100% { transform: none; } }
+    .lockb { animation: lockb 3s ease-in-out infinite; }
+    @keyframes lockb { 0%, 30% { stroke: #7d8590; } 45%, 80% { stroke: #9ece6a; } 100% { stroke: #7d8590; } }
+    .sub { animation: sub 3.6s ease-in-out infinite both; }
+    @keyframes sub { 0%, 100% { stroke: #2a3140; } 15%, 30% { stroke: #7aa2f7; } 45% { stroke: #2a3140; } }
+  </style>
+
+  <rect x=".5" y=".5" width="999" height="359" rx="16" fill="#0d1117" stroke="#2a3140"/>
+  <text x="30" y="40"><tspan class="h" style="font-size:18px">ReichmanMCP</tspan><tspan class="s" style="font-size:14px">  ·  an MCP server that gives AI agents a student's own university data</tspan></text>
+  <text x="970" y="40" text-anchor="end" class="s mono">FastMCP 3 · AES-256-GCM · typed SDK</text>
+  <text x="30" y="62" class="s">Read-only and per-user: the agent passes an encrypted session, and the server turns three university sites into lean JSON tools.</text>
+
+  <use href="#m1" class="wire"/><use href="#m1" class="flow" marker-end="url(#arr)"/>
+  <use href="#m2" class="wire"/><use href="#m2" class="flow" marker-end="url(#arr)"/>
+  <use href="#key" class="wire"/><use href="#key" class="flowY" marker-end="url(#arrY)"/>
+  <use href="#s1" class="wire"/><use href="#s1" class="flow" marker-end="url(#arr)"/>
+  <use href="#s2" class="wire"/><use href="#s2" class="flow" marker-end="url(#arr)"/>
+  <use href="#s3" class="wire"/><use href="#s3" class="flow" marker-end="url(#arr)"/>
+
+  <!-- left: client side -->
+  <rect class="node" x="30" y="94" width="170" height="56" rx="10"/>
+  <text x="115" y="118" text-anchor="middle" class="h">AI agent</text><text x="115" y="137" text-anchor="middle" class="s">any MCP client</text>
+  <rect class="node" x="30" y="190" width="170" height="64" rx="10" style="stroke:#7aa2f7"/>
+  <text x="115" y="213" text-anchor="middle" class="h">reichman-mcp-sdk</text>
+  <text x="115" y="231" text-anchor="middle" class="t">typed models · mTLS</text>
+  <text x="115" y="245" text-anchor="middle" class="t">CI · versioned wheels</text>
+  <text x="229" y="212" text-anchor="middle" class="t mono">MCP</text>
+
+  <!-- server -->
+  <rect class="panel" x="260" y="86" width="470" height="244" rx="12"/>
+  <text x="280" y="112" class="h">FastMCP server</text>
+  <text x="710" y="112" text-anchor="end" class="t mono">streamable-http · namespace "reichman"</text>
+
+  <rect x="280" y="124" width="430" height="40" rx="8" fill="#161b22" stroke="#f7c948"/>
+  <g transform="translate(296 133)">
+    <path class="unlock lockb" d="M3 10 V6 a5 5 0 0 1 10 0 V10" fill="none" stroke-width="2"/>
+    <rect x="0" y="10" width="16" height="12" rx="2.5" fill="#f7c948"/>
+  </g>
+  <text x="324" y="141" class="b">auth middleware</text>
+  <text x="324" y="157" class="t mono">decrypts X-Session-Cookies · AES-256-GCM · versioned key</text>
+
+  <rect class="node sub" x="280" y="178" width="136" height="138" rx="10" style="animation-delay:0s"/>
+  <text x="348" y="200" text-anchor="middle" class="b mono">portal</text>
+  <text x="348" y="226" text-anchor="middle" class="t mono">get_user_grades</text>
+  <text x="348" y="244" text-anchor="middle" class="t mono">get_user_schedule</text>
+  <text x="348" y="262" text-anchor="middle" class="t mono">get_exam_schedule</text>
+
+  <rect class="node sub" x="427" y="178" width="136" height="138" rx="10" style="animation-delay:1.2s"/>
+  <text x="495" y="200" text-anchor="middle" class="b mono">moodle</text>
+  <text x="495" y="226" text-anchor="middle" class="t mono">get_user_courses</text>
+  <text x="495" y="244" text-anchor="middle" class="t mono">get_course_info</text>
+
+  <rect class="node sub" x="574" y="178" width="136" height="138" rx="10" style="animation-delay:2.4s"/>
+  <text x="642" y="200" text-anchor="middle" class="b mono">yedion</text>
+  <text x="642" y="226" text-anchor="middle" class="t mono">get_messages</text>
+
+  <text x="495" y="300" text-anchor="middle" class="t">use case → httpx service → BeautifulSoup parser → lean JSON</text>
+
+  <!-- right -->
+  <rect class="node" x="770" y="94" width="200" height="52" rx="10" style="stroke:#f7c948"/>
+  <text x="870" y="116" text-anchor="middle" class="h">GCP Secret Manager</text>
+  <text x="870" y="134" text-anchor="middle" class="t">versioned encryption keys</text>
+
+  <rect class="node" x="770" y="178" width="200" height="40" rx="10"/>
+  <text x="870" y="203" text-anchor="middle" class="b">myRUNI portal</text>
+  <rect class="node" x="770" y="226" width="200" height="40" rx="10"/>
+  <text x="870" y="251" text-anchor="middle" class="b">Moodle</text>
+  <rect class="node" x="770" y="274" width="200" height="40" rx="10"/>
+  <text x="870" y="299" text-anchor="middle" class="b">Yedion</text>
+
+  <g fill="#7aa2f7">
+    <circle r="3.5"><animateMotion dur="3.6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.15;1" calcMode="linear"><mpath href="#m1"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="3.6s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.15;.3;1" calcMode="linear"><mpath href="#m2"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#s1"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="1.6s" begin=".5s" repeatCount="indefinite"><mpath href="#s2"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="1.6s" begin="1s" repeatCount="indefinite"><mpath href="#s3"/></animateMotion></circle>
+  </g>
+  <circle r="3.5" fill="#f7c948"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#key"/></animateMotion></circle>
+</svg>
