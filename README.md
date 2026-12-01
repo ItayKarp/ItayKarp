@@ -4,51 +4,6 @@
 
 <img src="assets/terminal.svg" width="100%" alt="whoami"/>
 
-</div>
-
-<details>
-<summary><img src="assets/cards/asi.svg" width="96%" alt="Asi"/></summary>
-<br/>
-<img src="assets/diagrams/asi.svg" width="100%" alt="Asi diagram"/>
-</details>
-
-<details>
-<summary><img src="assets/cards/karpov-agent.svg" width="96%" alt="Karpov's Agent"/></summary>
-<br/>
-<img src="assets/diagrams/karpov-agent.svg" width="100%" alt="Karpov's Agent diagram"/>
-</details>
-
-<details>
-<summary><img src="assets/cards/reichman-mcp.svg" width="96%" alt="ReichmanMCP"/></summary>
-<br/>
-<img src="assets/diagrams/reichman-mcp.svg" width="100%" alt="ReichmanMCP diagram"/>
-</details>
-
-<details>
-<summary><img src="assets/cards/nokitay.svg" width="96%" alt="nokitay"/></summary>
-<br/>
-<img src="assets/diagrams/nokitay.svg" width="100%" alt="nokitay diagram"/>
-</details>
-
-<details>
-<summary><img src="assets/cards/vlc-pipeline.svg" width="96%" alt="VLC-Remake-GPUI"/></summary>
-<br/>
-<img src="assets/diagrams/vlc-pipeline.svg" width="100%" alt="VLC-Remake-GPUI diagram"/>
-</details>
-
-<details>
-<summary><img src="assets/cards/zed-culling.svg" width="96%" alt="zed#67345"/></summary>
-<br/>
-<img src="assets/diagrams/zed-culling.svg" width="100%" alt="zed#67345 diagram"/>
-</details>
-
-<details>
-<summary><img src="assets/cards/zed-ycbcr.svg" width="96%" alt="zed#67294"/></summary>
-<br/>
-<img src="assets/diagrams/zed-ycbcr.svg" width="100%" alt="zed#67294 diagram"/>
-</details>
-
-<div align="center">
 
 <br/>
 
