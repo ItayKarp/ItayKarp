@@ -1,0 +1,893 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="682" viewBox="0 0 1000 682" role="img" aria-label="Project showcase cycling through Asi, Karpov's Agent, ReichmanMCP, nokitay, VLC-Remake-GPUI and two Zed pull requests">
+<style>
+  .sc{opacity:0;animation:sc 49s linear infinite both}
+  @keyframes sc{0%{opacity:0}0.571%{opacity:1}13.714%{opacity:1}14.286%{opacity:0}100%{opacity:0}}
+  .on{opacity:0;animation:on 49s steps(1,end) infinite both}
+  @keyframes on{0%{opacity:1}14.286%{opacity:0}100%{opacity:0}}
+  .pg{transform-box:fill-box;transform-origin:left center;animation:pg 49s linear infinite both}
+  @keyframes pg{0%{transform:scaleX(0);opacity:1}14.286%{transform:scaleX(1);opacity:1}14.296%{opacity:0}100%{opacity:0}}
+  .tl{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Inter,Helvetica,Arial,sans-serif;font-size:13.5px;font-weight:600}
+  .tg{font-family:ui-monospace,'SFMono-Regular','JetBrains Mono','Cascadia Code',Consolas,Menlo,monospace;font-size:10px;fill:#7d8590}
+
+    .p0-scene text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif; }
+    .p0-mono { font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, Menlo, monospace; }
+    .p0-h { fill: #e6edf3; font-weight: 600; font-size: 15px; }
+    .p0-b { fill: #c9d1d9; font-size: 13px; }
+    .p0-s { fill: #7d8590; font-size: 12px; }
+    .p0-t { fill: #7d8590; font-size: 10.5px; }
+    .p0-panel { fill: #111722; stroke: #2a3140; }
+    .p0-node { fill: #161b22; stroke: #2a3140; }
+    .p0-wire { fill: none; stroke: #2a3140; stroke-width: 2; }
+    .p0-flow { fill: none; stroke: #7aa2f7; stroke-width: 2; stroke-dasharray: 3 7; animation: flow .8s linear infinite; }
+    .p0-flowG { fill: none; stroke: #9ece6a; stroke-width: 2; stroke-dasharray: 3 7; animation: flow .8s linear infinite; }
+    @keyframes p0-flow { to { stroke-dashoffset: -10; } }
+    .p0-sim { stroke: #2a3140; stroke-dasharray: 2 4; }
+    .p0-simHot { stroke: #f7c948; stroke-width: 1.5; animation: hot 4s ease-in-out infinite both; }
+    .p0-trg { stroke: #2a3140; stroke-width: 1.5; }
+    .p0-trgHot { stroke: #ff7a45; stroke-width: 2; animation: hot 4s ease-in-out .8s infinite both; }
+    @keyframes p0-hot { 0%, 10% { opacity: 0; } 25%, 70% { opacity: 1; } 90%, 100% { opacity: 0; } }
+    .p0-exHot { fill: #f7c948; animation: hot 4s ease-in-out .4s infinite both; }
+    .p0-toolHot { stroke: #ff7a45; fill: #21170f; animation: hot 4s ease-in-out 1.2s infinite both; }
+  
+.p0-grow,.p0-pop{animation:none!important}
+    .p1-scene text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif; }
+    .p1-mono { font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, Menlo, monospace; }
+    .p1-h { fill: #e6edf3; font-weight: 600; font-size: 15px; }
+    .p1-b { fill: #c9d1d9; font-size: 13px; }
+    .p1-s { fill: #7d8590; font-size: 12px; }
+    .p1-t { fill: #7d8590; font-size: 10.5px; }
+    .p1-node { fill: #161b22; stroke: #2a3140; }
+    .p1-panel { fill: #111722; stroke: #2a3140; }
+    .p1-wire { fill: none; stroke: #2a3140; stroke-width: 2; }
+    .p1-flow { fill: none; stroke: #7aa2f7; stroke-width: 2; stroke-dasharray: 3 7; animation: flow .8s linear infinite; }
+    .p1-flowG { fill: none; stroke: #9ece6a; stroke-width: 2; stroke-dasharray: 3 7; animation: flow .8s linear infinite; }
+    @keyframes p1-flow { to { stroke-dashoffset: -10; } }
+    .p1-route { animation: route 6s ease-in-out infinite; }
+    .p1-route2 { animation: route 6s ease-in-out 3s infinite; }
+    @keyframes p1-route { 0%, 45% { stroke: #ff7a45; } 50%, 100% { stroke: #2a3140; } }
+    .p1-par { animation: par 2.4s ease-in-out infinite; }
+    @keyframes p1-par { 0%, 100% { stroke: #2a3140; } 40%, 60% { stroke: #f7c948; } }
+  
+.p1-grow,.p1-pop{animation:none!important}
+    .p2-scene text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif; }
+    .p2-mono { font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, Menlo, monospace; }
+    .p2-h { fill: #e6edf3; font-weight: 600; font-size: 15px; }
+    .p2-b { fill: #c9d1d9; font-size: 13px; }
+    .p2-s { fill: #7d8590; font-size: 12px; }
+    .p2-t { fill: #7d8590; font-size: 10.5px; }
+    .p2-node { fill: #161b22; stroke: #2a3140; }
+    .p2-panel { fill: #111722; stroke: #2a3140; }
+    .p2-wire { fill: none; stroke: #2a3140; stroke-width: 2; }
+    .p2-flow { fill: none; stroke: #7aa2f7; stroke-width: 2; stroke-dasharray: 3 7; animation: flow .8s linear infinite; }
+    .p2-flowY { fill: none; stroke: #f7c948; stroke-width: 2; stroke-dasharray: 3 7; animation: flow .8s linear infinite; }
+    @keyframes p2-flow { to { stroke-dashoffset: -10; } }
+    .p2-unlock { animation: unlock 3s ease-in-out infinite; transform-box: fill-box; transform-origin: left bottom; }
+    @keyframes p2-unlock { 0%, 30% { transform: none; } 45%, 80% { transform: translateY(-3px); } 100% { transform: none; } }
+    .p2-lockb { animation: lockb 3s ease-in-out infinite; }
+    @keyframes p2-lockb { 0%, 30% { stroke: #7d8590; } 45%, 80% { stroke: #9ece6a; } 100% { stroke: #7d8590; } }
+    .p2-sub { animation: sub 3.6s ease-in-out infinite both; }
+    @keyframes p2-sub { 0%, 100% { stroke: #2a3140; } 15%, 30% { stroke: #7aa2f7; } 45% { stroke: #2a3140; } }
+  
+.p2-grow,.p2-pop{animation:none!important}
+    .p3-scene text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif; }
+    .p3-mono { font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, Menlo, monospace; }
+    .p3-h { fill: #e6edf3; font-weight: 600; font-size: 15px; }
+    .p3-s { fill: #7d8590; font-size: 12px; }
+    .p3-box { fill: #111722; stroke: #2a3140; }
+    .p3-wire { stroke: #2a3140; stroke-width: 2; fill: none; }
+    .p3-flow { stroke: url(#p3-accent); stroke-width: 2; fill: none; stroke-dasharray: 3 9; animation: flow 1s linear infinite; }
+    .p3-rev { animation-direction: reverse; }
+    @keyframes p3-flow { to { stroke-dashoffset: -12; } }
+    .p3-chip { fill: #161b22; stroke: #2a3140; animation: chip 3.6s ease-out infinite both; }
+    @keyframes p3-chip { 0% { stroke: #ff7a45; fill: #21170f; } 18%, 100% { stroke: #2a3140; fill: #161b22; } }
+    .p3-ct { fill: #c9d1d9; font-size: 13px; }
+    .p3-pill { fill: #161b22; stroke: #2a3140; animation: pill 7s ease-out infinite both; }
+    @keyframes p3-pill { 0% { stroke: #f7c948; fill: #211d0f; } 12%, 96% { stroke: #2a3140; fill: #161b22; } 100% { stroke: #f7c948; fill: #211d0f; } }
+  
+.p3-grow,.p3-pop{animation:none!important}
+    .p4-scene text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif; }
+    .p4-mono { font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, Menlo, monospace; }
+    .p4-h { fill: #e6edf3; font-weight: 600; font-size: 15px; }
+    .p4-s { fill: #7d8590; font-size: 12px; }
+    .p4-stage { fill: #111722; stroke: #2a3140; stroke-width: 1.5; animation: lit 5s ease-out infinite both; }
+    @keyframes p4-lit { 0% { stroke: #ff7a45; fill: #1e1610; } 14%, 100% { stroke: #2a3140; fill: #111722; } }
+    .p4-flow { stroke: #7aa2f7; stroke-width: 2; fill: none; stroke-dasharray: 3 7; animation: flow .8s linear infinite; }
+    @keyframes p4-flow { to { stroke-dashoffset: -10; } }
+  
+.p4-grow,.p4-pop{animation:none!important}
+    .p5-scene text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif; }
+    .p5-mono { font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, Menlo, monospace; }
+    .p5-h { fill: #e6edf3; font-weight: 600; font-size: 15px; }
+    .p5-b { fill: #c9d1d9; font-size: 13px; }
+    .p5-s { fill: #7d8590; font-size: 12px; }
+    .p5-panel { fill: #111722; stroke: #2a3140; }
+    .p5-full { fill: #ff7a45; fill-opacity: .55; }
+    .p5-ghost { fill: none; stroke: #2f3746; stroke-dasharray: 3 3; }
+    .p5-lit { fill: #9ece6a; fill-opacity: .6; }
+    .p5-vp { fill: #e6edf3; fill-opacity: .06; stroke: #e6edf3; stroke-width: 1.5; }
+    .p5-grow { transform-box: fill-box; transform-origin: left center; animation: grow 1.2s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes p5-grow { from { transform: scaleX(0); } }
+    .p5-flow { fill: none; stroke: #7aa2f7; stroke-width: 2; stroke-dasharray: 3 7; animation: flow .8s linear infinite; }
+    @keyframes p5-flow { to { stroke-dashoffset: -10; } }
+  
+.p5-grow,.p5-pop{animation:none!important}
+    .p6-scene text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif; }
+    .p6-mono { font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, Menlo, monospace; }
+    .p6-h { fill: #e6edf3; font-weight: 600; font-size: 15px; }
+    .p6-b { fill: #c9d1d9; font-size: 13px; }
+    .p6-s { fill: #7d8590; font-size: 12px; }
+    .p6-panel { fill: #111722; stroke: #2a3140; }
+    .p6-node { fill: #161b22; stroke: #2a3140; }
+    .p6-wire { fill: none; stroke: #2a3140; stroke-width: 2; }
+    .p6-flow { fill: none; stroke: #7aa2f7; stroke-width: 2; stroke-dasharray: 3 7; animation: flow .8s linear infinite; }
+    @keyframes p6-flow { to { stroke-dashoffset: -10; } }
+    .p6-grow { transform-box: fill-box; transform-origin: left center; animation: grow 1.4s cubic-bezier(.2,.8,.2,1) .4s both; }
+    @keyframes p6-grow { from { transform: scaleX(0); } }
+    .p6-stretch { transform-box: fill-box; transform-origin: center; animation: stretch 4s ease-in-out infinite; }
+    @keyframes p6-stretch { 0%, 20% { transform: scaleX(.859); } 45%, 80% { transform: scaleX(1); } 100% { transform: scaleX(.859); } }
+    .p6-tag { animation: tag 4s ease-in-out infinite; }
+    @keyframes p6-tag { 0%, 20% { opacity: 0; } 45%, 80% { opacity: 1; } 100% { opacity: 0; } }
+    .p6-pop { animation: pop .6s ease-out both; }
+    @keyframes p6-pop { from { opacity: 0; transform: translateY(6px); } }
+  
+.p6-grow,.p6-pop{animation:none!important}</style>
+<rect x=".5" y=".5" width="999" height="61" rx="14" fill="#0d1117" stroke="#2a3140"/>
+  <g>
+    <rect class="on" style="animation-delay:0s" x="4.0" y="6" width="134.9" height="50" rx="10" fill="#161b22"/>
+    <text class="tl" x="71.4" y="30" text-anchor="middle" fill="#7d8590">Asi</text>
+    <text class="tl on" style="animation-delay:0s" x="71.4" y="30" text-anchor="middle" fill="#e6edf3">Asi</text>
+    <text class="tg" x="71.4" y="47" text-anchor="middle"><tspan fill="#ff7a45">●</tspan> AI · agents</text>
+    <rect class="pg" style="animation-delay:0s" x="14.0" y="53" width="114.9" height="2" rx="1" fill="#ff7a45"/>
+  </g>
+  <g>
+    <rect class="on" style="animation-delay:7s" x="146.9" y="6" width="134.9" height="50" rx="10" fill="#161b22"/>
+    <text class="tl" x="214.3" y="30" text-anchor="middle" fill="#7d8590">Karpov&#39;s Agent</text>
+    <text class="tl on" style="animation-delay:7s" x="214.3" y="30" text-anchor="middle" fill="#e6edf3">Karpov&#39;s Agent</text>
+    <text class="tg" x="214.3" y="47" text-anchor="middle"><tspan fill="#ff7a45">●</tspan> AI · RAG</text>
+    <rect class="pg" style="animation-delay:7s" x="156.9" y="53" width="114.9" height="2" rx="1" fill="#ff7a45"/>
+  </g>
+  <g>
+    <rect class="on" style="animation-delay:14s" x="289.7" y="6" width="134.9" height="50" rx="10" fill="#161b22"/>
+    <text class="tl" x="357.1" y="30" text-anchor="middle" fill="#7d8590">ReichmanMCP</text>
+    <text class="tl on" style="animation-delay:14s" x="357.1" y="30" text-anchor="middle" fill="#e6edf3">ReichmanMCP</text>
+    <text class="tg" x="357.1" y="47" text-anchor="middle"><tspan fill="#ff7a45">●</tspan> AI · MCP</text>
+    <rect class="pg" style="animation-delay:14s" x="299.7" y="53" width="114.9" height="2" rx="1" fill="#ff7a45"/>
+  </g>
+  <g>
+    <rect class="on" style="animation-delay:21s" x="432.6" y="6" width="134.9" height="50" rx="10" fill="#161b22"/>
+    <text class="tl" x="500.0" y="30" text-anchor="middle" fill="#7d8590">nokitay</text>
+    <text class="tl on" style="animation-delay:21s" x="500.0" y="30" text-anchor="middle" fill="#e6edf3">nokitay</text>
+    <text class="tg" x="500.0" y="47" text-anchor="middle"><tspan fill="#7aa2f7">●</tspan> Rust · infra</text>
+    <rect class="pg" style="animation-delay:21s" x="442.6" y="53" width="114.9" height="2" rx="1" fill="#7aa2f7"/>
+  </g>
+  <g>
+    <rect class="on" style="animation-delay:28s" x="575.4" y="6" width="134.9" height="50" rx="10" fill="#161b22"/>
+    <text class="tl" x="642.9" y="30" text-anchor="middle" fill="#7d8590">VLC · GPUI</text>
+    <text class="tl on" style="animation-delay:28s" x="642.9" y="30" text-anchor="middle" fill="#e6edf3">VLC · GPUI</text>
+    <text class="tg" x="642.9" y="47" text-anchor="middle"><tspan fill="#f7c948">●</tspan> Rust · desktop</text>
+    <rect class="pg" style="animation-delay:28s" x="585.4" y="53" width="114.9" height="2" rx="1" fill="#f7c948"/>
+  </g>
+  <g>
+    <rect class="on" style="animation-delay:35s" x="718.3" y="6" width="134.9" height="50" rx="10" fill="#161b22"/>
+    <text class="tl" x="785.7" y="30" text-anchor="middle" fill="#7d8590">zed#67345</text>
+    <text class="tl on" style="animation-delay:35s" x="785.7" y="30" text-anchor="middle" fill="#e6edf3">zed#67345</text>
+    <text class="tg" x="785.7" y="47" text-anchor="middle"><tspan fill="#9ece6a">●</tspan> Rust · perf</text>
+    <rect class="pg" style="animation-delay:35s" x="728.3" y="53" width="114.9" height="2" rx="1" fill="#9ece6a"/>
+  </g>
+  <g>
+    <rect class="on" style="animation-delay:42s" x="861.1" y="6" width="134.9" height="50" rx="10" fill="#161b22"/>
+    <text class="tl" x="928.6" y="30" text-anchor="middle" fill="#7d8590">zed#67294</text>
+    <text class="tl on" style="animation-delay:42s" x="928.6" y="30" text-anchor="middle" fill="#e6edf3">zed#67294</text>
+    <text class="tg" x="928.6" y="47" text-anchor="middle"><tspan fill="#9ece6a">●</tspan> Rust · graphics</text>
+    <rect class="pg" style="animation-delay:42s" x="871.1" y="53" width="114.9" height="2" rx="1" fill="#9ece6a"/>
+  </g>
+
+<g class="sc p0-scene" style="animation-delay:0s" transform="translate(0 72)">
+  <defs>
+    <linearGradient id="p0-accent" x1="0" x2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset=".5" stop-color="#f7c948"/><stop offset="1" stop-color="#7aa2f7"/></linearGradient>
+    <filter id="p0-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3"/></filter>
+    <marker id="p0-arr" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#7aa2f7"/></marker>
+    <marker id="p0-arrG" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#9ece6a"/></marker>
+    <path id="p0-r1" d="M180 108 H213"/>
+    <path id="p0-r2" d="M385 108 H418"/>
+    <path id="p0-r3" d="M590 108 H623"/>
+    <path id="p0-r4" d="M916 128 V168"/>
+    <path id="p0-rr" d="M550 437 C512 437 515 252 482 252"/>
+    <path id="p0-a-t" d="M350 244 H302"/>
+    <path id="p0-t-a" d="M300 262 H348"/>
+    <path id="p0-t-i" d="M250 274 V308"/>
+    <path id="p0-i-a" d="M300 330 H415 V276"/>
+    <path id="p0-a-f" d="M455 274 V378"/>
+    <path id="p0-reply" d="M350 400 H18 V108 H28"/>
+  </defs>
+  
+
+  <rect x=".5" y=".5" width="999" height="489" rx="16" fill="#0d1117" stroke="#2a3140"/>
+  <text x="30" y="40"><tspan class="p0-h" style="font-size:18px">Asi</tspan><tspan class="p0-s" style="font-size:14px">  ·  a WhatsApp assistant that acts in your Google Workspace and the web</tspan></text>
+  <text x="970" y="40" text-anchor="end" class="p0-s p0-mono">LangGraph · Neo4j · FastAPI · taskiq</text>
+  <text x="30" y="62" class="p0-s">Instead of handing the model every tool, it retrieves the right ones from a knowledge graph, and the agent can add more tools while it runs.</text>
+
+  <!-- row 1 -->
+  <use href="#p0-r1" class="p0-wire"/><use href="#p0-r1" class="p0-flow" marker-end="url(#p0-arr)"/>
+  <use href="#p0-r2" class="p0-wire"/><use href="#p0-r2" class="p0-flow" marker-end="url(#p0-arr)"/>
+  <use href="#p0-r3" class="p0-wire"/><use href="#p0-r3" class="p0-flow" marker-end="url(#p0-arr)"/>
+  <rect class="p0-node" x="30" y="80" width="150" height="56" rx="10"/>
+  <text x="105" y="104" text-anchor="middle" class="p0-h">WhatsApp</text><text x="105" y="123" text-anchor="middle" class="p0-s">user message</text>
+  <rect class="p0-node" x="215" y="80" width="170" height="56" rx="10"/>
+  <text x="300" y="104" text-anchor="middle" class="p0-h">FastAPI webhook</text><text x="300" y="123" text-anchor="middle" class="p0-s">Twilio signature check</text>
+  <rect class="p0-node" x="420" y="80" width="170" height="56" rx="10"/>
+  <text x="505" y="104" text-anchor="middle" class="p0-h">taskiq worker</text><text x="505" y="123" text-anchor="middle" class="p0-s">Redis broker</text>
+  <rect class="p0-node" x="625" y="80" width="345" height="56" rx="10"/>
+  <text x="640" y="99" class="p0-b">preprocess, in parallel</text>
+  <g class="p0-mono">
+    <rect x="640" y="107" width="105" height="21" rx="5" fill="#0d1117" stroke="#2a3140"/><text x="692.5" y="121.5" text-anchor="middle" class="p0-t">Mongo profile</text>
+    <rect x="752" y="107" width="105" height="21" rx="5" fill="#0d1117" stroke="#2a3140"/><text x="804.5" y="121.5" text-anchor="middle" class="p0-t">mem0 memories</text>
+    <rect x="864" y="107" width="96" height="21" rx="5" fill="#0d1117" stroke="#f7c948"/><text x="912" y="121.5" text-anchor="middle" class="p0-t" style="fill:#f7c948">GraphRAG</text>
+  </g>
+  <use href="#p0-r4" class="p0-wire"/><use href="#p0-r4" class="p0-flow" marker-end="url(#p0-arr)"/>
+
+  <!-- GraphRAG panel -->
+  <rect class="p0-panel" x="530" y="170" width="440" height="300" rx="12"/>
+  <text x="550" y="196" class="p0-h">GraphRAG tool retrieval</text>
+  <text x="950" y="196" text-anchor="end" class="p0-t p0-mono">(:Example)-[:TRIGGERS]-&gt;(:Tool)</text>
+
+  <g>
+    <line class="p0-sim" x1="592" y1="300" x2="700" y2="222"/><line class="p0-sim" x1="592" y1="300" x2="700" y2="262"/>
+    <line class="p0-sim" x1="592" y1="300" x2="700" y2="302"/><line class="p0-sim" x1="592" y1="300" x2="700" y2="342"/>
+    <line class="p0-sim" x1="592" y1="300" x2="700" y2="382"/>
+    <line class="p0-simHot" x1="592" y1="300" x2="700" y2="262"/><line class="p0-simHot" x1="592" y1="300" x2="700" y2="302"/>
+    <text x="652" y="268" class="p0-t p0-mono" style="fill:#f7c948">.81</text><text x="652" y="314" class="p0-t p0-mono" style="fill:#f7c948">.74</text>
+  </g>
+  <g>
+    <line class="p0-trg" x1="700" y1="222" x2="828" y2="226"/><line class="p0-trg" x1="700" y1="262" x2="828" y2="226"/>
+    <line class="p0-trg" x1="700" y1="262" x2="828" y2="276"/><line class="p0-trg" x1="700" y1="302" x2="828" y2="276"/>
+    <line class="p0-trg" x1="700" y1="302" x2="828" y2="326"/><line class="p0-trg" x1="700" y1="342" x2="828" y2="326"/>
+    <line class="p0-trg" x1="700" y1="382" x2="828" y2="376"/>
+    <line class="p0-trgHot" x1="700" y1="262" x2="828" y2="226"/><line class="p0-trgHot" x1="700" y1="262" x2="828" y2="276"/>
+    <line class="p0-trgHot" x1="700" y1="302" x2="828" y2="276"/>
+  </g>
+  <circle cx="570" cy="300" r="22" fill="#161b22" stroke="#7aa2f7"/>
+  <text x="570" y="304" text-anchor="middle" class="p0-t p0-mono" style="fill:#c9d1d9">query</text>
+  <text x="570" y="342" text-anchor="middle" class="p0-t">embedded with</text>
+  <text x="570" y="356" text-anchor="middle" class="p0-t p0-mono">3-large</text>
+  <g fill="#161b22" stroke="#2a3140">
+    <circle cx="700" cy="222" r="9"/><circle cx="700" cy="262" r="9"/><circle cx="700" cy="302" r="9"/><circle cx="700" cy="342" r="9"/><circle cx="700" cy="382" r="9"/>
+  </g>
+  <circle class="p0-exHot" cx="700" cy="262" r="6"/><circle class="p0-exHot" cx="700" cy="302" r="6"/>
+  <text x="700" y="408" text-anchor="middle" class="p0-t">example queries</text>
+  <g class="p0-mono">
+    <rect class="p0-node" x="828" y="213" width="122" height="26" rx="6"/><rect class="p0-toolHot" x="828" y="213" width="122" height="26" rx="6"/><text x="889" y="230" text-anchor="middle" class="p0-t" style="fill:#c9d1d9">calendar</text>
+    <rect class="p0-node" x="828" y="263" width="122" height="26" rx="6"/><rect class="p0-toolHot" x="828" y="263" width="122" height="26" rx="6"/><text x="889" y="280" text-anchor="middle" class="p0-t" style="fill:#c9d1d9">gmail</text>
+    <rect class="p0-node" x="828" y="313" width="122" height="26" rx="6"/><text x="889" y="330" text-anchor="middle" class="p0-t" style="fill:#c9d1d9">web search</text>
+    <rect class="p0-node" x="828" y="363" width="122" height="26" rx="6"/><text x="889" y="380" text-anchor="middle" class="p0-t" style="fill:#c9d1d9">voice note</text>
+  </g>
+  <text x="889" y="408" text-anchor="middle" class="p0-t">tools</text>
+  <rect x="550" y="420" width="400" height="34" rx="8" fill="#161b22" stroke="#f7c948"/>
+  <text x="750" y="441" text-anchor="middle" class="p0-b">LLM reranker (structured output) keeps score ≥ 0.7</text>
+
+  <use href="#p0-rr" class="p0-wire"/><use href="#p0-rr" class="p0-flow" marker-end="url(#p0-arr)"/>
+
+  <!-- agent panel -->
+  <rect class="p0-panel" x="30" y="170" width="470" height="300" rx="12"/>
+  <text x="50" y="196" class="p0-h">LangGraph agent</text>
+  <text x="480" y="196" text-anchor="end" class="p0-t p0-mono">StateGraph · GPT</text>
+
+  <use href="#p0-a-t" class="p0-wire"/><use href="#p0-a-t" class="p0-flow" marker-end="url(#p0-arr)"/>
+  <use href="#p0-t-a" class="p0-wire"/><use href="#p0-t-a" class="p0-flow" marker-end="url(#p0-arr)"/>
+  <use href="#p0-t-i" class="p0-wire"/><use href="#p0-t-i" class="p0-flow" marker-end="url(#p0-arr)"/>
+  <use href="#p0-i-a" class="p0-wire"/><use href="#p0-i-a" class="p0-flow" marker-end="url(#p0-arr)"/>
+  <use href="#p0-a-f" class="p0-wire"/><use href="#p0-a-f" class="p0-flowG" marker-end="url(#p0-arrG)"/>
+  <use href="#p0-reply" class="p0-wire"/><use href="#p0-reply" class="p0-flowG" marker-end="url(#p0-arrG)"/>
+
+  <g class="p0-mono">
+    <rect x="50" y="212" width="118" height="24" rx="5" fill="#0d1117" stroke="#2a3140"/><text x="109" y="228" text-anchor="middle" class="p0-t">Google · Composio</text>
+    <rect x="50" y="242" width="118" height="24" rx="5" fill="#0d1117" stroke="#2a3140"/><text x="109" y="258" text-anchor="middle" class="p0-t">Brave Search</text>
+    <rect x="50" y="272" width="118" height="24" rx="5" fill="#0d1117" stroke="#2a3140"/><text x="109" y="288" text-anchor="middle" class="p0-t">ElevenLabs voice</text>
+    <rect x="50" y="302" width="118" height="24" rx="5" fill="#0d1117" stroke="#2a3140"/><text x="109" y="318" text-anchor="middle" class="p0-t">ScreenshotOne</text>
+    <rect x="50" y="332" width="118" height="24" rx="5" fill="#0d1117" stroke="#2a3140"/><text x="109" y="348" text-anchor="middle" class="p0-t">mem0 · URL fetch</text>
+  </g>
+  <g stroke="#2a3140" stroke-width="1"><path d="M200 252 L168 224 M200 252 L168 254 M200 252 L168 284 M200 252 L168 314 M200 252 L168 344" fill="none"/></g>
+
+  <rect class="p0-node" x="350" y="230" width="130" height="44" rx="10" style="stroke:#7aa2f7"/>
+  <text x="415" y="257" text-anchor="middle" class="p0-h">agent</text>
+  <rect class="p0-node" x="200" y="230" width="100" height="44" rx="10"/>
+  <text x="250" y="257" text-anchor="middle" class="p0-b p0-mono">tools</text>
+  <rect class="p0-node" x="200" y="310" width="100" height="40" rx="10" style="stroke:#f7c948"/>
+  <text x="250" y="335" text-anchor="middle" class="p0-b p0-mono">inject_tools</text>
+  <text x="312" y="298" class="p0-t">add_tool expands</text>
+  <text x="312" y="312" class="p0-t">its own toolset</text>
+  <rect class="p0-node" x="350" y="380" width="130" height="40" rx="10" style="stroke:#9ece6a"/>
+  <text x="415" y="405" text-anchor="middle" class="p0-b p0-mono">finalize</text>
+  <text x="210" y="394" class="p0-t" style="fill:#9ece6a">reply on WhatsApp</text>
+
+  <rect x="50" y="436" width="430" height="22" rx="6" fill="#0d1117" stroke="#2a3140"/>
+  <text x="265" y="451" text-anchor="middle" class="p0-t p0-mono">MongoDB checkpoints · a thread per user per day · resumable</text>
+
+  <!-- packets -->
+  <g fill="#ff7a45">
+    <circle r="3.5"><animateMotion dur="3s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.15;1" calcMode="linear"><mpath href="#p0-r1"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="3s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.15;.3;1" calcMode="linear"><mpath href="#p0-r2"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="3s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.3;.45;1" calcMode="linear"><mpath href="#p0-r3"/></animateMotion></circle>
+  </g>
+  <g fill="#f7c948">
+    <circle r="3.5"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#p0-rr"/></animateMotion></circle>
+  </g>
+  <g fill="#7aa2f7">
+    <circle r="3.5"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#p0-a-t"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="1.4s" begin=".7s" repeatCount="indefinite"><mpath href="#p0-t-a"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="2.8s" begin=".3s" repeatCount="indefinite"><mpath href="#p0-i-a"/></animateMotion></circle>
+  </g>
+  <g fill="#9ece6a">
+    <circle r="3.5"><animateMotion dur="3.5s" repeatCount="indefinite"><mpath href="#p0-reply"/></animateMotion></circle>
+  </g>
+</g>
+<g class="sc p1-scene" style="animation-delay:7s" transform="translate(0 72)">
+  <defs>
+    <marker id="p1-arr" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#7aa2f7"/></marker>
+    <marker id="p1-arrG" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#9ece6a"/></marker>
+    <path id="p1-k1" d="M150 200 H178"/>
+    <path id="p1-k2" d="M310 200 H338"/>
+    <path id="p1-k3" d="M490 200 H518"/>
+    <path id="p1-kb" d="M650 200 C670 200 668 135 688 135"/>
+    <path id="p1-kx" d="M650 200 C670 200 668 265 688 265"/>
+    <path id="p1-kbt" d="M840 128 H868"/>
+    <path id="p1-ktb" d="M868 146 H842"/>
+    <path id="p1-kxt" d="M840 258 H868"/>
+    <path id="p1-ktx" d="M868 276 H842"/>
+    <path id="p1-kbf" d="M688 150 C672 150 672 340 652 340"/>
+    <path id="p1-kxf" d="M688 280 C676 280 676 356 652 356"/>
+    <path id="p1-sse" d="M520 350 H90 V232"/>
+  </defs>
+  
+
+  <rect x=".5" y=".5" width="999" height="429" rx="16" fill="#0d1117" stroke="#2a3140"/>
+  <text x="30" y="40"><tspan class="p1-h" style="font-size:18px">Karpov's Agent</tspan><tspan class="p1-s" style="font-size:14px">  ·  a full-stack RAG agent that picks its model and tools per question</tspan></text>
+  <text x="970" y="40" text-anchor="end" class="p1-s p1-mono">LangGraph · Qdrant · MCP · SSE</text>
+  <text x="30" y="62" class="p1-s">Simple questions go to a small, cheap model and hard ones to a strong one. Retrieval runs only when it's needed, and answers stream token by token.</text>
+
+  <!-- wires -->
+  <use href="#p1-k1" class="p1-wire"/><use href="#p1-k1" class="p1-flow" marker-end="url(#p1-arr)"/>
+  <use href="#p1-k2" class="p1-wire"/><use href="#p1-k2" class="p1-flow" marker-end="url(#p1-arr)"/>
+  <use href="#p1-k3" class="p1-wire"/><use href="#p1-k3" class="p1-flow" marker-end="url(#p1-arr)"/>
+  <use href="#p1-kb" class="p1-wire"/><use href="#p1-kb" class="p1-flow" marker-end="url(#p1-arr)"/>
+  <use href="#p1-kx" class="p1-wire"/><use href="#p1-kx" class="p1-flow" marker-end="url(#p1-arr)"/>
+  <use href="#p1-kbt" class="p1-wire"/><use href="#p1-kbt" class="p1-flow" marker-end="url(#p1-arr)"/>
+  <use href="#p1-ktb" class="p1-wire"/><use href="#p1-ktb" class="p1-flow" marker-end="url(#p1-arr)"/>
+  <use href="#p1-kxt" class="p1-wire"/><use href="#p1-kxt" class="p1-flow" marker-end="url(#p1-arr)"/>
+  <use href="#p1-ktx" class="p1-wire"/><use href="#p1-ktx" class="p1-flow" marker-end="url(#p1-arr)"/>
+  <use href="#p1-kbf" class="p1-wire"/><use href="#p1-kbf" class="p1-flow" marker-end="url(#p1-arr)"/>
+  <use href="#p1-kxf" class="p1-wire"/><use href="#p1-kxf" class="p1-flow" marker-end="url(#p1-arr)"/>
+  <use href="#p1-sse" class="p1-wire"/><use href="#p1-sse" class="p1-flowG" marker-end="url(#p1-arrG)"/>
+
+  <!-- nodes -->
+  <rect class="p1-node" x="30" y="170" width="120" height="60" rx="10"/>
+  <text x="90" y="196" text-anchor="middle" class="p1-h">React 19</text><text x="90" y="215" text-anchor="middle" class="p1-s">chat UI</text>
+
+  <rect class="p1-node" x="180" y="170" width="130" height="60" rx="10"/>
+  <text x="245" y="196" text-anchor="middle" class="p1-h">FastAPI</text><text x="245" y="215" text-anchor="middle" class="p1-s p1-mono">/chat · RS256 JWT</text>
+
+  <rect class="p1-panel" x="340" y="92" width="150" height="216" rx="12"/>
+  <text x="415" y="116" text-anchor="middle" class="p1-h">setup</text>
+  <text x="415" y="132" text-anchor="middle" class="p1-t">runs in parallel</text>
+  <rect class="p1-node p1-par" x="355" y="144" width="120" height="44" rx="8"/>
+  <text x="415" y="163" text-anchor="middle" class="p1-b">intent</text><text x="415" y="179" text-anchor="middle" class="p1-t">basic / advanced?</text>
+  <rect class="p1-node p1-par" x="355" y="196" width="120" height="44" rx="8" style="animation-delay:.2s"/>
+  <text x="415" y="215" text-anchor="middle" class="p1-b">tool selector</text><text x="415" y="231" text-anchor="middle" class="p1-t">LLM picks tools</text>
+  <rect class="p1-node p1-par" x="355" y="248" width="120" height="44" rx="8" style="animation-delay:.4s"/>
+  <text x="415" y="267" text-anchor="middle" class="p1-b">mem0</text><text x="415" y="283" text-anchor="middle" class="p1-t">long-term memory</text>
+
+  <rect class="p1-node" x="520" y="166" width="130" height="68" rx="10"/>
+  <text x="585" y="192" text-anchor="middle" class="p1-h">retrieve</text>
+  <text x="585" y="210" text-anchor="middle" class="p1-s p1-mono">Qdrant</text>
+  <text x="585" y="225" text-anchor="middle" class="p1-t">only if needed</text>
+
+  <rect class="p1-node p1-route" x="688" y="106" width="152" height="58" rx="10"/>
+  <text x="764" y="130" text-anchor="middle" class="p1-h">basic agent</text><text x="764" y="150" text-anchor="middle" class="p1-s p1-mono">gpt-5.4-nano</text>
+  <rect class="p1-node p1-route2" x="688" y="236" width="152" height="58" rx="10"/>
+  <text x="764" y="260" text-anchor="middle" class="p1-h">advanced agent</text><text x="764" y="280" text-anchor="middle" class="p1-s p1-mono">gpt-5.4</text>
+
+  <rect class="p1-panel" x="868" y="92" width="102" height="216" rx="12"/>
+  <text x="919" y="116" text-anchor="middle" class="p1-h">tools</text>
+  <g class="p1-mono">
+    <rect x="878" y="130" width="82" height="34" rx="6" fill="#0d1117" stroke="#2a3140"/><text x="919" y="151" text-anchor="middle" class="p1-t">Tavily</text>
+    <rect x="878" y="170" width="82" height="34" rx="6" fill="#0d1117" stroke="#7aa2f7"/><text x="919" y="191" text-anchor="middle" class="p1-t" style="fill:#7aa2f7">MCP fetch</text>
+    <rect x="878" y="210" width="82" height="34" rx="6" fill="#0d1117" stroke="#7aa2f7"/><text x="919" y="231" text-anchor="middle" class="p1-t" style="fill:#7aa2f7">MCP arXiv</text>
+    <rect x="878" y="250" width="82" height="44" rx="6" fill="#0d1117" stroke="#f7c948"/><text x="919" y="268" text-anchor="middle" class="p1-t" style="fill:#f7c948">request</text><text x="919" y="283" text-anchor="middle" class="p1-t" style="fill:#f7c948">more tools</text>
+  </g>
+
+  <rect class="p1-node" x="520" y="322" width="132" height="52" rx="10" style="stroke:#9ece6a"/>
+  <text x="586" y="344" text-anchor="middle" class="p1-h">finalize</text>
+  <text x="586" y="362" text-anchor="middle" class="p1-t">Mongo + Redis · LLM title</text>
+  <text x="300" y="342" text-anchor="middle" class="p1-s" style="fill:#9ece6a">SSE stream: tokens + "thought" events</text>
+
+  <rect x="30" y="392" width="940" height="24" rx="6" fill="#111722" stroke="#2a3140"/>
+  <text x="500" y="408" text-anchor="middle" class="p1-t p1-mono">ingestion: curated chunks → validate → batched embeddings → hash-keyed idempotent upsert into Qdrant</text>
+
+  <!-- packets -->
+  <g fill="#ff7a45">
+    <circle r="3.5"><animateMotion dur="3s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.12;1" calcMode="linear"><mpath href="#p1-k1"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="3s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.12;.24;1" calcMode="linear"><mpath href="#p1-k2"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="3s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.36;.48;1" calcMode="linear"><mpath href="#p1-k3"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.25;.4;1" calcMode="linear"><mpath href="#p1-kb"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.75;.9;1" calcMode="linear"><mpath href="#p1-kx"/></animateMotion></circle>
+  </g>
+  <g fill="#9ece6a">
+    <circle r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#p1-sse"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="2.6s" begin=".65s" repeatCount="indefinite"><mpath href="#p1-sse"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite"><mpath href="#p1-sse"/></animateMotion></circle>
+  </g>
+</g>
+<g class="sc p2-scene" style="animation-delay:14s" transform="translate(0 72)">
+  <defs>
+    <marker id="p2-arr" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#7aa2f7"/></marker>
+    <marker id="p2-arrY" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#f7c948"/></marker>
+    <path id="p2-m1" d="M115 150 V188"/>
+    <path id="p2-m2" d="M200 222 H258"/>
+    <path id="p2-key" d="M770 120 H734"/>
+    <path id="p2-s1" d="M730 198 H768"/>
+    <path id="p2-s2" d="M730 246 H768"/>
+    <path id="p2-s3" d="M730 294 H768"/>
+  </defs>
+  
+
+  <rect x=".5" y=".5" width="999" height="359" rx="16" fill="#0d1117" stroke="#2a3140"/>
+  <text x="30" y="40"><tspan class="p2-h" style="font-size:18px">ReichmanMCP</tspan><tspan class="p2-s" style="font-size:14px">  ·  an MCP server that gives AI agents a student's own university data</tspan></text>
+  <text x="970" y="40" text-anchor="end" class="p2-s p2-mono">FastMCP 3 · AES-256-GCM · typed SDK</text>
+  <text x="30" y="62" class="p2-s">Read-only and per-user: the agent passes an encrypted session, and the server turns three university sites into lean JSON tools.</text>
+
+  <use href="#p2-m1" class="p2-wire"/><use href="#p2-m1" class="p2-flow" marker-end="url(#p2-arr)"/>
+  <use href="#p2-m2" class="p2-wire"/><use href="#p2-m2" class="p2-flow" marker-end="url(#p2-arr)"/>
+  <use href="#p2-key" class="p2-wire"/><use href="#p2-key" class="p2-flowY" marker-end="url(#p2-arrY)"/>
+  <use href="#p2-s1" class="p2-wire"/><use href="#p2-s1" class="p2-flow" marker-end="url(#p2-arr)"/>
+  <use href="#p2-s2" class="p2-wire"/><use href="#p2-s2" class="p2-flow" marker-end="url(#p2-arr)"/>
+  <use href="#p2-s3" class="p2-wire"/><use href="#p2-s3" class="p2-flow" marker-end="url(#p2-arr)"/>
+
+  <!-- left: client side -->
+  <rect class="p2-node" x="30" y="94" width="170" height="56" rx="10"/>
+  <text x="115" y="118" text-anchor="middle" class="p2-h">AI agent</text><text x="115" y="137" text-anchor="middle" class="p2-s">any MCP client</text>
+  <rect class="p2-node" x="30" y="190" width="170" height="64" rx="10" style="stroke:#7aa2f7"/>
+  <text x="115" y="213" text-anchor="middle" class="p2-h">reichman-mcp-sdk</text>
+  <text x="115" y="231" text-anchor="middle" class="p2-t">typed models · mTLS</text>
+  <text x="115" y="245" text-anchor="middle" class="p2-t">CI · versioned wheels</text>
+  <text x="229" y="212" text-anchor="middle" class="p2-t p2-mono">MCP</text>
+
+  <!-- server -->
+  <rect class="p2-panel" x="260" y="86" width="470" height="244" rx="12"/>
+  <text x="280" y="112" class="p2-h">FastMCP server</text>
+  <text x="710" y="112" text-anchor="end" class="p2-t p2-mono">streamable-http · namespace "reichman"</text>
+
+  <rect x="280" y="124" width="430" height="40" rx="8" fill="#161b22" stroke="#f7c948"/>
+  <g transform="translate(296 133)">
+    <path class="p2-unlock p2-lockb" d="M3 10 V6 a5 5 0 0 1 10 0 V10" fill="none" stroke-width="2"/>
+    <rect x="0" y="10" width="16" height="12" rx="2.5" fill="#f7c948"/>
+  </g>
+  <text x="324" y="141" class="p2-b">auth middleware</text>
+  <text x="324" y="157" class="p2-t p2-mono">decrypts X-Session-Cookies · AES-256-GCM · versioned key</text>
+
+  <rect class="p2-node p2-sub" x="280" y="178" width="136" height="138" rx="10" style="animation-delay:0s"/>
+  <text x="348" y="200" text-anchor="middle" class="p2-b p2-mono">portal</text>
+  <text x="348" y="226" text-anchor="middle" class="p2-t p2-mono">get_user_grades</text>
+  <text x="348" y="244" text-anchor="middle" class="p2-t p2-mono">get_user_schedule</text>
+  <text x="348" y="262" text-anchor="middle" class="p2-t p2-mono">get_exam_schedule</text>
+
+  <rect class="p2-node p2-sub" x="427" y="178" width="136" height="138" rx="10" style="animation-delay:1.2s"/>
+  <text x="495" y="200" text-anchor="middle" class="p2-b p2-mono">moodle</text>
+  <text x="495" y="226" text-anchor="middle" class="p2-t p2-mono">get_user_courses</text>
+  <text x="495" y="244" text-anchor="middle" class="p2-t p2-mono">get_course_info</text>
+
+  <rect class="p2-node p2-sub" x="574" y="178" width="136" height="138" rx="10" style="animation-delay:2.4s"/>
+  <text x="642" y="200" text-anchor="middle" class="p2-b p2-mono">yedion</text>
+  <text x="642" y="226" text-anchor="middle" class="p2-t p2-mono">get_messages</text>
+
+  <text x="495" y="300" text-anchor="middle" class="p2-t">use case → httpx service → BeautifulSoup parser → lean JSON</text>
+
+  <!-- right -->
+  <rect class="p2-node" x="770" y="94" width="200" height="52" rx="10" style="stroke:#f7c948"/>
+  <text x="870" y="116" text-anchor="middle" class="p2-h">GCP Secret Manager</text>
+  <text x="870" y="134" text-anchor="middle" class="p2-t">versioned encryption keys</text>
+
+  <rect class="p2-node" x="770" y="178" width="200" height="40" rx="10"/>
+  <text x="870" y="203" text-anchor="middle" class="p2-b">myRUNI portal</text>
+  <rect class="p2-node" x="770" y="226" width="200" height="40" rx="10"/>
+  <text x="870" y="251" text-anchor="middle" class="p2-b">Moodle</text>
+  <rect class="p2-node" x="770" y="274" width="200" height="40" rx="10"/>
+  <text x="870" y="299" text-anchor="middle" class="p2-b">Yedion</text>
+
+  <g fill="#7aa2f7">
+    <circle r="3.5"><animateMotion dur="3.6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.15;1" calcMode="linear"><mpath href="#p2-m1"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="3.6s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.15;.3;1" calcMode="linear"><mpath href="#p2-m2"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#p2-s1"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="1.6s" begin=".5s" repeatCount="indefinite"><mpath href="#p2-s2"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="1.6s" begin="1s" repeatCount="indefinite"><mpath href="#p2-s3"/></animateMotion></circle>
+  </g>
+  <circle r="3.5" fill="#f7c948"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#p2-key"/></animateMotion></circle>
+</g>
+<g class="sc p3-scene" style="animation-delay:21s" transform="translate(0 72)">
+  <defs>
+    <linearGradient id="p3-accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff7a45"/><stop offset=".5" stop-color="#f7c948"/><stop offset="1" stop-color="#7aa2f7"/>
+    </linearGradient>
+    <filter id="p3-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3"/></filter>
+    <path id="p3-p-ab" d="M210 205 H290"/>
+    <path id="p3-p-ba" d="M290 235 H210"/>
+    <path id="p3-p-bc" d="M710 120 H790"/>
+    <path id="p3-p-bd" d="M710 220 H790"/>
+    <path id="p3-p-be" d="M710 325 H790"/>
+    <path id="p3-p-rail" d="M95 427 H905"/>
+  </defs>
+  
+
+  <rect x=".5" y=".5" width="999" height="469" rx="16" fill="#0d1117" stroke="#2a3140"/>
+  <text x="40" y="44"><tspan class="p3-h" style="font-size:18px">nokitay</tspan><tspan class="p3-s" style="font-size:14px">  ·  a household platform: chores, lists, recipes, budgets, documents, smart home</tspan></text>
+
+  <!-- wires -->
+  <use href="#p3-p-ab" class="p3-wire"/><use href="#p3-p-ab" class="p3-flow"/>
+  <use href="#p3-p-ba" class="p3-wire"/><use href="#p3-p-ba" class="p3-flow"/>
+  <use href="#p3-p-bc" class="p3-wire"/><use href="#p3-p-bc" class="p3-flow"/>
+  <use href="#p3-p-bd" class="p3-wire"/><use href="#p3-p-bd" class="p3-flow"/>
+  <use href="#p3-p-be" class="p3-wire"/><use href="#p3-p-be" class="p3-flow p3-rev"/>
+  <text x="250" y="195" text-anchor="middle" class="p3-s p3-mono" style="font-size:10.5px">HTTPS·JWT</text>
+  <text x="250" y="254" text-anchor="middle" class="p3-s p3-mono" style="font-size:10.5px">sync</text>
+
+  <!-- packets -->
+  <g fill="#ff7a45">
+    <circle r="4"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#p3-p-ab"/></animateMotion></circle>
+    <circle r="8" opacity=".5" filter="url(#p3-glow)"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#p3-p-ab"/></animateMotion></circle>
+  </g>
+  <g fill="#7aa2f7">
+    <circle r="4"><animateMotion dur="1.6s" begin=".8s" repeatCount="indefinite"><mpath href="#p3-p-ba"/></animateMotion></circle>
+    <circle r="4"><animateMotion dur="1.2s" begin=".2s" repeatCount="indefinite"><mpath href="#p3-p-bc"/></animateMotion></circle>
+    <circle r="4"><animateMotion dur="1.8s" begin=".5s" repeatCount="indefinite"><mpath href="#p3-p-bd"/></animateMotion></circle>
+  </g>
+  <g fill="#9ece6a">
+    <circle r="4"><animateMotion dur="1.4s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p3-p-be"/></animateMotion></circle>
+  </g>
+
+  <!-- A: iOS app -->
+  <rect class="p3-box" x="40" y="150" width="170" height="140" rx="12"/>
+  <rect x="113" y="166" width="24" height="38" rx="5" fill="none" stroke="#7d8590" stroke-width="1.5"/>
+  <line x1="121" y1="199" x2="129" y2="199" stroke="#7d8590" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="125" y="232" text-anchor="middle" class="p3-h">iOS app</text>
+  <text x="125" y="252" text-anchor="middle" class="p3-s">SwiftUI</text>
+  <text x="125" y="270" text-anchor="middle" class="p3-s">offline-first</text>
+
+  <!-- B: Rust services -->
+  <rect class="p3-box" x="290" y="80" width="420" height="290" rx="14"/>
+  <text x="310" y="112" class="p3-h">Rust services</text>
+  <text x="690" y="112" text-anchor="end" class="p3-s p3-mono">k8s · arm64-musl · bazel</text>
+  <g class="p3-mono">
+    <rect class="p3-chip" x="310" y="130" width="120" height="36" rx="8" style="animation-delay:0s"/><text class="p3-ct" x="370" y="153" text-anchor="middle">identity</text>
+    <rect class="p3-chip" x="440" y="130" width="120" height="36" rx="8" style="animation-delay:.4s"/><text class="p3-ct" x="500" y="153" text-anchor="middle">lists</text>
+    <rect class="p3-chip" x="570" y="130" width="120" height="36" rx="8" style="animation-delay:.8s"/><text class="p3-ct" x="630" y="153" text-anchor="middle">recipes</text>
+    <rect class="p3-chip" x="310" y="176" width="120" height="36" rx="8" style="animation-delay:1.2s"/><text class="p3-ct" x="370" y="199" text-anchor="middle">budgets</text>
+    <rect class="p3-chip" x="440" y="176" width="120" height="36" rx="8" style="animation-delay:1.6s"/><text class="p3-ct" x="500" y="199" text-anchor="middle">documents</text>
+    <rect class="p3-chip" x="570" y="176" width="120" height="36" rx="8" style="animation-delay:2s"/><text class="p3-ct" x="630" y="199" text-anchor="middle">notify</text>
+    <rect class="p3-chip" x="310" y="222" width="120" height="36" rx="8" style="animation-delay:2.4s"/><text class="p3-ct" x="370" y="245" text-anchor="middle">hub</text>
+    <rect class="p3-chip" x="440" y="222" width="120" height="36" rx="8" style="animation-delay:2.8s"/><text class="p3-ct" x="500" y="245" text-anchor="middle">sensibo</text>
+    <rect class="p3-chip" x="570" y="222" width="120" height="36" rx="8" style="animation-delay:3.2s"/><text class="p3-ct" x="630" y="245" text-anchor="middle">switcher</text>
+  </g>
+  <line x1="310" y1="280" x2="690" y2="280" stroke="#2a3140" stroke-dasharray="4 4"/>
+  <text x="310" y="302" class="p3-s">shared crates</text>
+  <g class="p3-mono" style="font-size:12px">
+    <rect x="310" y="312" width="89" height="32" rx="7" fill="#0d1117" stroke="#2a3140"/><text x="354.5" y="333" text-anchor="middle" class="p3-s">auth · JWT</text>
+    <rect x="407" y="312" width="89" height="32" rx="7" fill="#0d1117" stroke="#2a3140"/><text x="451.5" y="333" text-anchor="middle" class="p3-s">db · RLS</text>
+    <rect x="504" y="312" width="89" height="32" rx="7" fill="#0d1117" stroke="#2a3140"/><text x="548.5" y="333" text-anchor="middle" class="p3-s">sync · LWW</text>
+    <rect x="601" y="312" width="89" height="32" rx="7" fill="#0d1117" stroke="#2a3140"/><text x="645.5" y="333" text-anchor="middle" class="p3-s">telemetry</text>
+  </g>
+
+  <!-- C, D, E -->
+  <rect class="p3-box" x="790" y="80" width="170" height="80" rx="12"/>
+  <text x="875" y="114" text-anchor="middle" class="p3-h">Postgres</text>
+  <text x="875" y="136" text-anchor="middle" class="p3-s">Supabase · row-level security</text>
+
+  <rect class="p3-box" x="790" y="185" width="170" height="70" rx="12"/>
+  <text x="875" y="215" text-anchor="middle" class="p3-h">Cloudflare R2</text>
+  <text x="875" y="236" text-anchor="middle" class="p3-s">presigned uploads</text>
+
+  <rect class="p3-box" x="790" y="280" width="170" height="90" rx="12"/>
+  <text x="875" y="316" text-anchor="middle" class="p3-h">Smart home</text>
+  <text x="875" y="337" text-anchor="middle" class="p3-s">Sensibo cloud</text>
+  <text x="875" y="355" text-anchor="middle" class="p3-s">Switcher over LAN</text>
+
+  <!-- CI/CD rail -->
+  <text x="40" y="402" class="p3-s p3-mono">ci/cd · what runs where</text>
+  <use href="#p3-p-rail" stroke="#2a3140" stroke-width="2"/>
+  <g class="p3-mono">
+    <rect class="p3-pill" x="40"  y="412" width="110" height="30" rx="15" style="animation-delay:0s"/><text class="p3-ct" x="95"  y="432" text-anchor="middle">Bazel</text>
+    <rect class="p3-pill" x="175" y="412" width="110" height="30" rx="15" style="animation-delay:1s"/><text class="p3-ct" x="230" y="432" text-anchor="middle">Jenkins</text>
+    <rect class="p3-pill" x="310" y="412" width="110" height="30" rx="15" style="animation-delay:2s"/><text class="p3-ct" x="365" y="432" text-anchor="middle">SonarQube</text>
+    <rect class="p3-pill" x="445" y="412" width="110" height="30" rx="15" style="animation-delay:3s"/><text class="p3-ct" x="500" y="432" text-anchor="middle">Terraform</text>
+    <rect class="p3-pill" x="580" y="412" width="110" height="30" rx="15" style="animation-delay:4s"/><text class="p3-ct" x="635" y="432" text-anchor="middle">Ansible</text>
+    <rect class="p3-pill" x="715" y="412" width="110" height="30" rx="15" style="animation-delay:5s"/><text class="p3-ct" x="770" y="432" text-anchor="middle">Airflow</text>
+    <rect class="p3-pill" x="850" y="412" width="110" height="30" rx="15" style="animation-delay:6s"/><text class="p3-ct" x="905" y="432" text-anchor="middle">cluster</text>
+  </g>
+</g>
+<g class="sc p4-scene" style="animation-delay:28s" transform="translate(0 72)">
+  <defs>
+    <linearGradient id="p4-accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff7a45"/><stop offset=".5" stop-color="#f7c948"/><stop offset="1" stop-color="#7aa2f7"/>
+    </linearGradient>
+    <linearGradient id="p4-frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#f7c948"/>
+    </linearGradient>
+    <filter id="p4-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+    <path id="p4-rail" d="M105 188 H895"/>
+    <marker id="p4-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#7aa2f7"/></marker>
+  </defs>
+  
+
+  <rect x=".5" y=".5" width="999" height="249" rx="16" fill="#0d1117" stroke="#2a3140"/>
+  <text x="30" y="40"><tspan class="p4-h" style="font-size:18px">VLC-Remake-GPUI</tspan><tspan class="p4-s" style="font-size:14px">  ·  how a video frame reaches the screen</tspan></text>
+  <text x="970" y="40" text-anchor="end" class="p4-s p4-mono">rust · gpui · libVLC 4</text>
+
+  <!-- connectors -->
+  <g marker-end="url(#p4-arrow)">
+    <path class="p4-flow" d="M182 110 H223"/>
+    <path class="p4-flow" d="M379.5 110 H420"/>
+    <path class="p4-flow" d="M577 110 H618"/>
+    <path class="p4-flow" d="M774.5 110 H815"/>
+  </g>
+
+  <!-- stages -->
+  <rect class="p4-stage" x="30"    y="70" width="150" height="80" rx="12" style="animation-delay:0s"/>
+  <rect class="p4-stage" x="227.5" y="70" width="150" height="80" rx="12" style="animation-delay:1s"/>
+  <rect class="p4-stage" x="425"   y="70" width="150" height="80" rx="12" style="animation-delay:2s"/>
+  <rect class="p4-stage" x="622.5" y="70" width="150" height="80" rx="12" style="animation-delay:3s"/>
+  <rect class="p4-stage" x="820"   y="70" width="150" height="80" rx="12" style="animation-delay:4s"/>
+  <g text-anchor="middle">
+    <text x="105"   y="104" class="p4-h">libVLC 4</text><text x="105"   y="126" class="p4-s p4-mono">decode</text>
+    <text x="302.5" y="104" class="p4-h">Direct3D 11</text><text x="302.5" y="126" class="p4-s p4-mono">render to texture</text>
+    <text x="500"   y="104" class="p4-h">shared texture</text><text x="500"   y="126" class="p4-s p4-mono">zero-copy handoff</text>
+    <text x="697.5" y="104" class="p4-h">GPUI</text><text x="697.5" y="126" class="p4-s p4-mono">paint_shared_texture</text>
+    <text x="895"   y="104" class="p4-h">window</text><text x="895"   y="126" class="p4-s p4-mono">UI drawn on top</text>
+  </g>
+
+  <!-- frame rail -->
+  <use href="#p4-rail" stroke="#2a3140" stroke-width="2"/>
+  <g fill="#2a3140">
+    <circle cx="105" cy="188" r="4"/><circle cx="302.5" cy="188" r="4"/><circle cx="500" cy="188" r="4"/><circle cx="697.5" cy="188" r="4"/><circle cx="895" cy="188" r="4"/>
+  </g>
+  <g>
+    <rect x="-22" y="-14" width="44" height="28" rx="4" fill="url(#p4-frame)" opacity=".55" filter="url(#p4-glow)"/>
+    <rect x="-16" y="-10" width="32" height="20" rx="3" fill="url(#p4-frame)"/>
+    <path d="M-5 -5 L6 0 L-5 5 z" fill="#0d1117"/>
+    <animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.8;1" calcMode="linear"><mpath href="#p4-rail"/></animateMotion>
+  </g>
+
+  <text x="500" y="230" text-anchor="middle" class="p4-s">macOS takes a different road: CVPixelBuffer → a Metal shader that honors the frame's YCbCr matrix &amp; range (sent upstream to Zed)</text>
+</g>
+<g class="sc p5-scene" style="animation-delay:35s" transform="translate(0 72)">
+  <defs>
+    <linearGradient id="p5-accent" x1="0" x2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset=".5" stop-color="#f7c948"/><stop offset="1" stop-color="#7aa2f7"/></linearGradient>
+    <clipPath id="p5-band"><rect x="250" y="56" width="170" height="180"><animate attributeName="y" values="56;290;290;56;56" keyTimes="0;.42;.5;.92;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1" dur="10s" repeatCount="indefinite"/></rect></clipPath>
+    <marker id="p5-arr" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#7aa2f7"/></marker>
+  </defs>
+  
+
+  <rect x=".5" y=".5" width="999" height="609" rx="16" fill="#0d1117" stroke="#2a3140"/>
+  <text x="30" y="40"><tspan class="p5-h" style="font-size:18px">zed#67345</tspan><tspan class="p5-s" style="font-size:14px">  ·  markdown_preview: skip laying out root blocks far outside the viewport</tspan></text>
+  <text x="970" y="40" text-anchor="end" class="p5-s p5-mono">+1013 −26 · 5 tests · new benchmark</text>
+  <text x="30" y="64" class="p5-s">The preview re-laid out the whole document on every scroll frame, so a 300 KB spec scrolled at about 15 fps.</text>
+
+  <!-- left: what gets laid out -->
+  <rect class="p5-panel" x="30" y="80" width="420" height="400" rx="12"/>
+  <text x="50" y="104" class="p5-h">What gets laid out each frame</text>
+  <g>
+    <rect class="p5-full" x="60" y="116" width="90" height="8" rx="3"/>
+    <rect class="p5-full" x="60" y="128" width="150" height="22" rx="3"/>
+    <rect class="p5-full" x="60" y="154" width="150" height="14" rx="3"/>
+    <rect class="p5-full" x="60" y="172" width="150" height="30" rx="3"/>
+    <rect class="p5-full" x="60" y="206" width="90" height="8" rx="3"/>
+    <rect class="p5-full" x="60" y="218" width="150" height="18" rx="3"/>
+    <rect class="p5-full" x="60" y="240" width="150" height="26" rx="3"/>
+    <rect class="p5-full" x="60" y="270" width="150" height="12" rx="3"/>
+    <rect class="p5-full" x="60" y="286" width="90" height="8" rx="3"/>
+    <rect class="p5-full" x="60" y="298" width="150" height="24" rx="3"/>
+    <rect class="p5-full" x="60" y="326" width="150" height="16" rx="3"/>
+    <rect class="p5-full" x="60" y="346" width="150" height="28" rx="3"/>
+    <rect class="p5-full" x="60" y="378" width="90" height="8" rx="3"/>
+    <rect class="p5-full" x="60" y="390" width="150" height="20" rx="3"/>
+    <rect class="p5-vp" x="54" y="116" width="162" height="60" rx="4"><animate attributeName="y" values="116;350;350;116;116" keyTimes="0;.42;.5;.92;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1" dur="10s" repeatCount="indefinite"/></rect>
+  </g>
+  <g>
+    <rect class="p5-ghost" x="260" y="116" width="90" height="8" rx="3"/>
+    <rect class="p5-ghost" x="260" y="128" width="150" height="22" rx="3"/>
+    <rect class="p5-ghost" x="260" y="154" width="150" height="14" rx="3"/>
+    <rect class="p5-ghost" x="260" y="172" width="150" height="30" rx="3"/>
+    <rect class="p5-ghost" x="260" y="206" width="90" height="8" rx="3"/>
+    <rect class="p5-ghost" x="260" y="218" width="150" height="18" rx="3"/>
+    <rect class="p5-ghost" x="260" y="240" width="150" height="26" rx="3"/>
+    <rect class="p5-ghost" x="260" y="270" width="150" height="12" rx="3"/>
+    <rect class="p5-ghost" x="260" y="286" width="90" height="8" rx="3"/>
+    <rect class="p5-ghost" x="260" y="298" width="150" height="24" rx="3"/>
+    <rect class="p5-ghost" x="260" y="326" width="150" height="16" rx="3"/>
+    <rect class="p5-ghost" x="260" y="346" width="150" height="28" rx="3"/>
+    <rect class="p5-ghost" x="260" y="378" width="90" height="8" rx="3"/>
+    <rect class="p5-ghost" x="260" y="390" width="150" height="20" rx="3"/>
+    <g clip-path="url(#p5-band)">
+    <rect class="p5-lit" x="260" y="116" width="90" height="8" rx="3"/>
+    <rect class="p5-lit" x="260" y="128" width="150" height="22" rx="3"/>
+    <rect class="p5-lit" x="260" y="154" width="150" height="14" rx="3"/>
+    <rect class="p5-lit" x="260" y="172" width="150" height="30" rx="3"/>
+    <rect class="p5-lit" x="260" y="206" width="90" height="8" rx="3"/>
+    <rect class="p5-lit" x="260" y="218" width="150" height="18" rx="3"/>
+    <rect class="p5-lit" x="260" y="240" width="150" height="26" rx="3"/>
+    <rect class="p5-lit" x="260" y="270" width="150" height="12" rx="3"/>
+    <rect class="p5-lit" x="260" y="286" width="90" height="8" rx="3"/>
+    <rect class="p5-lit" x="260" y="298" width="150" height="24" rx="3"/>
+    <rect class="p5-lit" x="260" y="326" width="150" height="16" rx="3"/>
+    <rect class="p5-lit" x="260" y="346" width="150" height="28" rx="3"/>
+    <rect class="p5-lit" x="260" y="378" width="90" height="8" rx="3"/>
+    <rect class="p5-lit" x="260" y="390" width="150" height="20" rx="3"/>
+    </g>
+    <rect class="p5-vp" x="254" y="116" width="162" height="60" rx="4"><animate attributeName="y" values="116;350;350;116;116" keyTimes="0;.42;.5;.92;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1" dur="10s" repeatCount="indefinite"/></rect>
+  </g>
+  <text x="135" y="432" text-anchor="middle" class="p5-b">before</text>
+  <text x="135" y="450" text-anchor="middle" class="p5-s">the whole document</text>
+  <text x="335" y="432" text-anchor="middle" class="p5-b">after</text>
+  <text x="335" y="450" text-anchor="middle" class="p5-s">viewport ± 1 screen; the rest</text>
+  <text x="335" y="466" text-anchor="middle" class="p5-s">become measured spacers</text>
+
+  <!-- right: benchmark -->
+  <rect class="p5-panel" x="470" y="80" width="500" height="400" rx="12"/>
+  <text x="490" y="104" class="p5-h">p50 frame time while scrolling</text>
+  <text x="950" y="104" text-anchor="end" class="p5-s">macOS · M1 MacBook Air</text>
+  <rect x="490" y="118" width="10" height="10" rx="2" fill="#ff7a45"/><text x="506" y="127" class="p5-s">before</text>
+  <rect x="560" y="118" width="10" height="10" rx="2" fill="#9ece6a"/><text x="576" y="127" class="p5-s">after</text>
+    <text x="490" y="166" class="p5-b p5-mono">5 KB</text>
+    <rect class="p5-grow" x="580" y="150" width="3.0" height="13" rx="3" fill="#ff7a45" style="animation-delay:0.20s"/>
+    <text x="589.0" y="161" class="p5-s p5-mono">0.70 ms</text>
+    <rect class="p5-grow" x="580" y="168" width="3.0" height="13" rx="3" fill="#9ece6a" style="animation-delay:0.90s"/>
+    <text x="589.0" y="179" class="p5-s p5-mono" style="fill:#9ece6a">0.62 ms</text>
+    <text x="950" y="172" text-anchor="end" class="p5-mono" style="font-size:14px;font-weight:700;fill:#7d8590">1.1×</text>
+    <text x="490" y="218" class="p5-b p5-mono">10 KB</text>
+    <rect class="p5-grow" x="580" y="202" width="3.8" height="13" rx="3" fill="#ff7a45" style="animation-delay:0.35s"/>
+    <text x="589.8" y="213" class="p5-s p5-mono">1.00 ms</text>
+    <rect class="p5-grow" x="580" y="220" width="3.0" height="13" rx="3" fill="#9ece6a" style="animation-delay:1.05s"/>
+    <text x="589.0" y="231" class="p5-s p5-mono" style="fill:#9ece6a">0.46 ms</text>
+    <text x="950" y="224" text-anchor="end" class="p5-mono" style="font-size:14px;font-weight:700;fill:#7d8590">2.2×</text>
+    <text x="490" y="270" class="p5-b p5-mono">50 KB</text>
+    <rect class="p5-grow" x="580" y="254" width="20.7" height="13" rx="3" fill="#ff7a45" style="animation-delay:0.50s"/>
+    <text x="606.7" y="265" class="p5-s p5-mono">5.48 ms</text>
+    <rect class="p5-grow" x="580" y="272" width="3.0" height="13" rx="3" fill="#9ece6a" style="animation-delay:1.20s"/>
+    <text x="589.0" y="283" class="p5-s p5-mono" style="fill:#9ece6a">0.52 ms</text>
+    <text x="950" y="276" text-anchor="end" class="p5-mono" style="font-size:17px;font-weight:700;fill:#f7c948">11×</text>
+    <text x="490" y="322" class="p5-b p5-mono">250 KB</text>
+    <rect class="p5-grow" x="580" y="306" width="128.5" height="13" rx="3" fill="#ff7a45" style="animation-delay:0.65s"/>
+    <text x="714.5" y="317" class="p5-s p5-mono">33.98 ms</text>
+    <rect class="p5-grow" x="580" y="324" width="3.0" height="13" rx="3" fill="#9ece6a" style="animation-delay:1.35s"/>
+    <text x="589.0" y="335" class="p5-s p5-mono" style="fill:#9ece6a">0.62 ms</text>
+    <text x="950" y="328" text-anchor="end" class="p5-mono" style="font-size:17px;font-weight:700;fill:#f7c948">55×</text>
+    <text x="490" y="374" class="p5-b p5-mono">real spec</text>
+    <rect class="p5-grow" x="580" y="358" width="260.0" height="13" rx="3" fill="#ff7a45" style="animation-delay:0.80s"/>
+    <text x="846.0" y="369" class="p5-s p5-mono">68.75 ms</text>
+    <rect class="p5-grow" x="580" y="376" width="4.1" height="13" rx="3" fill="#9ece6a" style="animation-delay:1.50s"/>
+    <text x="590.1" y="387" class="p5-s p5-mono" style="fill:#9ece6a">1.08 ms</text>
+    <text x="950" y="380" text-anchor="end" class="p5-mono" style="font-size:17px;font-weight:700;fill:#f7c948">64×</text>
+  <line x1="490" y1="414" x2="950" y2="414" stroke="#2a3140"/>
+  <text x="490" y="442"><tspan class="p5-b">304 KB spec: </tspan><tspan class="p5-mono" style="font-size:15px;fill:#ff7a45">68.75 ms</tspan><tspan class="p5-b"> → </tspan><tspan class="p5-mono" style="font-size:15px;fill:#9ece6a;font-weight:700">1.08 ms</tspan><tspan class="p5-b"> per frame</tspan></text>
+  <text x="490" y="464" class="p5-s">Windows, i7-12700K + RTX 3060 Ti, 197 KB spec: 27.02 → 1.05 ms</text>
+
+  <!-- how it works -->
+  <path class="p5-flow" d="M326 545 H344" marker-end="url(#p5-arr)"/>
+  <path class="p5-flow" d="M642 545 H660" marker-end="url(#p5-arr)"/>
+  <rect class="p5-panel" x="30" y="500" width="296" height="90" rx="12"/>
+  <circle cx="56" cy="526" r="11" fill="none" stroke="url(#p5-accent)" stroke-width="1.5"/><text x="56" y="530.5" text-anchor="middle" class="p5-mono" style="font-size:12px;fill:#f7c948;font-weight:700">1</text>
+  <text x="76" y="531" class="p5-h" style="font-size:14px">Measure once</text>
+  <text x="50" y="556" class="p5-s">First frame lays out everything, recording each</text><text x="50" y="574" class="p5-s">block height + collapsed gap, keyed by a hash.</text>
+  <rect class="p5-panel" x="352" y="500" width="296" height="90" rx="12"/>
+  <circle cx="378" cy="526" r="11" fill="none" stroke="url(#p5-accent)" stroke-width="1.5"/><text x="378" y="530.5" text-anchor="middle" class="p5-mono" style="font-size:12px;fill:#f7c948;font-weight:700">2</text>
+  <text x="398" y="531" class="p5-h" style="font-size:14px">Lay out after scroll</text>
+  <text x="372" y="556" class="p5-s">request_layout reserves the last height; blocks</text><text x="372" y="574" class="p5-s">are built in prepaint once the viewport is known.</text>
+  <rect class="p5-panel" x="674" y="500" width="296" height="90" rx="12"/>
+  <circle cx="700" cy="526" r="11" fill="none" stroke="url(#p5-accent)" stroke-width="1.5"/><text x="700" y="530.5" text-anchor="middle" class="p5-mono" style="font-size:12px;fill:#f7c948;font-weight:700">3</text>
+  <text x="720" y="531" class="p5-h" style="font-size:14px">Collapse far runs</text>
+  <text x="694" y="556" class="p5-s">Far runs → one spacer, same height &amp; margins.</text><text x="694" y="574" class="p5-s">Never culled: selections, images, mermaid, jumps.</text>
+</g>
+<g class="sc p6-scene" style="animation-delay:42s" transform="translate(0 72)">
+  <defs>
+    <linearGradient id="p6-washed" x1="0" x2="1"><stop offset="0" stop-color="rgb(16,16,16)"/><stop offset="1" stop-color="rgb(235,235,235)"/></linearGradient>
+    <linearGradient id="p6-full" x1="0" x2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>
+    <linearGradient id="p6-accent" x1="0" x2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset=".5" stop-color="#f7c948"/><stop offset="1" stop-color="#7aa2f7"/></linearGradient>
+    <filter id="p6-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3"/></filter>
+    <path id="p6-e1" d="M742 140 C742 152 637 150 637 162"/>
+    <path id="p6-e2" d="M742 140 C742 152 857 150 857 162"/>
+    <path id="p6-e3" d="M637 214 C637 226 742 224 742 236"/>
+    <path id="p6-e4" d="M857 214 C857 226 742 224 742 236"/>
+    <path id="p6-e5" d="M742 268 V290"/>
+  </defs>
+  
+
+  <rect x=".5" y=".5" width="999" height="499" rx="16" fill="#0d1117" stroke="#2a3140"/>
+  <text x="30" y="40"><tspan class="p6-h" style="font-size:18px">zed#67294</tspan><tspan class="p6-s" style="font-size:14px">  ·  gpui: honor the YCbCr matrix and range of video surfaces</tspan></text>
+  <text x="970" y="40" text-anchor="end" class="p6-s p6-mono">macOS · Metal · +255 −15 · 4 files</text>
+  <text x="30" y="64" class="p6-s">GPUI's surface() drew every CVPixelBuffer as full-range BT.601. Most real video is video-range, and HD/4K uses BT.709.</text>
+
+  <!-- left: range problem -->
+  <rect class="p6-panel" x="30" y="86" width="455" height="250" rx="12"/>
+  <text x="50" y="114" class="p6-h">The bug: video range read as full range</text>
+
+  <text x="50" y="146" class="p6-s">before · black is 16 and white is 235, so the picture is washed out</text>
+  <rect x="50" y="156" width="415" height="26" rx="5" fill="url(#p6-washed)"/>
+  <text x="50" y="198" class="p6-s p6-mono">16 → dark grey</text>
+  <text x="465" y="198" text-anchor="end" class="p6-s p6-mono">235 → dim white</text>
+
+  <text x="50" y="230" class="p6-s">after · range read from the pixel format ('420f' / '420v')</text>
+  <g>
+    <rect class="p6-stretch" x="50" y="240" width="415" height="26" rx="5" fill="url(#p6-full)"/>
+  </g>
+  <text x="50" y="282" class="p6-s p6-mono">0 → black</text>
+  <text x="465" y="282" text-anchor="end" class="p6-s p6-mono">255 → white</text>
+  <text x="257" y="282" text-anchor="middle" class="p6-tag p6-mono" style="font-size:12px" fill="#9ece6a">16–235 stretched to 0–255</text>
+  <text x="50" y="318" class="p6-b">Wrong matrix too: BT.709 read as BT.601 shifts saturated colors.</text>
+
+  <!-- right: fix pipeline -->
+  <rect class="p6-panel" x="515" y="86" width="455" height="250" rx="12"/>
+  <text x="535" y="114" class="p6-h">The fix</text>
+
+  <use href="#p6-e1" class="p6-wire"/><use href="#p6-e1" class="p6-flow"/>
+  <use href="#p6-e2" class="p6-wire"/><use href="#p6-e2" class="p6-flow"/>
+  <use href="#p6-e3" class="p6-wire"/><use href="#p6-e3" class="p6-flow"/>
+  <use href="#p6-e4" class="p6-wire"/><use href="#p6-e4" class="p6-flow"/>
+  <use href="#p6-e5" class="p6-wire"/><use href="#p6-e5" class="p6-flow"/>
+
+  <rect class="p6-node" x="652" y="104" width="180" height="36" rx="8"/>
+  <text x="742" y="127" text-anchor="middle" class="p6-b p6-mono">CVPixelBuffer</text>
+
+  <rect class="p6-node" x="535" y="162" width="205" height="52" rx="8"/>
+  <text x="637" y="184" text-anchor="middle" class="p6-b">pixel format → range</text>
+  <text x="637" y="203" text-anchor="middle" class="p6-s p6-mono">'420f' full · '420v' video</text>
+
+  <rect class="p6-node" x="755" y="162" width="205" height="52" rx="8"/>
+  <text x="857" y="184" text-anchor="middle" class="p6-b">matrix attachment</text>
+  <text x="857" y="203" text-anchor="middle" class="p6-s p6-mono">BT.601 · BT.709 · BT.2020</text>
+
+  <rect class="p6-node" x="632" y="236" width="220" height="32" rx="8" style="stroke:#f7c948"/>
+  <text x="742" y="257" text-anchor="middle" class="p6-b p6-mono">4×4 YCbCr → RGB matrix</text>
+
+  <rect class="p6-node" x="612" y="290" width="260" height="36" rx="8"/>
+  <text x="742" y="313" text-anchor="middle" class="p6-s p6-mono">Metal shader · ColorTransform slot</text>
+
+  <g fill="#ff7a45">
+    <circle r="3.5"><animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.25;1" calcMode="linear"><mpath href="#p6-e1"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.25;1" calcMode="linear"><mpath href="#p6-e2"/></animateMotion></circle>
+  </g>
+  <g fill="#f7c948">
+    <circle r="3.5"><animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.35;.6;1" calcMode="linear"><mpath href="#p6-e3"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.35;.6;1" calcMode="linear"><mpath href="#p6-e4"/></animateMotion></circle>
+  </g>
+  <g fill="#9ece6a">
+    <circle r="3.5"><animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.7;.85;1" calcMode="linear"><mpath href="#p6-e5"/></animateMotion></circle>
+  </g>
+
+  <!-- bottom: measured results -->
+  <rect class="p6-panel" x="30" y="356" width="940" height="124" rx="12"/>
+  <text x="50" y="384" class="p6-h">Measured: SMPTE HD bars, H.264, BT.709 video range</text>
+  <text x="950" y="384" text-anchor="end" class="p6-s">references from the standard BT.709 formulas</text>
+
+  <g class="p6-pop" style="animation-delay:.2s">
+    <text x="50" y="414" class="p6-s">black</text>
+    <rect x="50" y="422" width="44" height="40" rx="6" fill="rgb(17,17,17)" stroke="#2a3140"/>
+    <text x="104" y="447" class="p6-s">→</text>
+    <rect x="122" y="422" width="44" height="40" rx="6" fill="#000" stroke="#2a3140"/>
+    <text x="176" y="440" class="p6-b p6-mono">16–18 → 0</text>
+  </g>
+
+  <g class="p6-pop" style="animation-delay:.5s">
+    <text x="320" y="414" class="p6-s">75% green</text>
+    <rect x="320" y="422" width="44" height="40" rx="6" fill="rgb(40,241,23)"/>
+    <text x="374" y="447" class="p6-s">→</text>
+    <rect x="392" y="422" width="44" height="40" rx="6" fill="rgb(14,223,5)"/>
+    <text x="446" y="437" class="p6-b p6-mono">(40, 241, 23)</text>
+    <text x="446" y="456" class="p6-b p6-mono" fill="#9ece6a" style="fill:#9ece6a">(14, 223, 5)</text>
+  </g>
+
+  <g>
+    <text x="620" y="414" class="p6-s">worst patch error vs reference</text>
+    <rect class="p6-grow" x="620" y="424" width="260" height="14" rx="3" fill="#ff7a45"/>
+    <text x="888" y="436" class="p6-b p6-mono">26 levels</text>
+    <rect class="p6-grow" x="620" y="446" width="20" height="14" rx="3" fill="#9ece6a" style="animation-delay:1s"/>
+    <text x="648" y="458" class="p6-b p6-mono" style="fill:#9ece6a">2 levels</text>
+  </g>
+</g>
+</svg>
