@@ -27,7 +27,7 @@
     <rect class="t1" x="62" y="62" width="60" height="24" fill="#0d1117"/>
   </g>
   <g class="ln" style="animation-delay:1.3s">
-    <text x="28" y="106" class="fg">Itay Karpov <tspan class="dim">·</tspan> <tspan class="hl">AI · Rust · Go · backend &amp; infra</tspan> <tspan class="dim">·</tspan> Israel</text>
+    <text x="28" y="106" class="fg">Itay Karpov <tspan class="dim">·</tspan> <tspan class="hl">AI · Rust · Go · backend &amp; infra</tspan></text>
   </g>
 
   <g class="ln" style="animation-delay:1.7s">
