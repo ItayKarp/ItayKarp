@@ -1,6 +1,9 @@
 <div align="center">
 
-<img src="assets/header.webp" width="100%" alt="Itay Karpov: AI, Rust, Go, backend and infra engineer"/>
+<picture>
+  <source srcset="assets/header.avif" type="image/avif"/>
+  <img src="assets/header.webp" width="100%" alt="Itay Karpov: AI, Rust, Go, backend and infra engineer"/>
+</picture>
 
 <img src="assets/terminal.svg" width="100%" alt="whoami"/>
 
